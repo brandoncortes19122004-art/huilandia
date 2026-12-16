@@ -185,33 +185,77 @@
 
   /* ---------- formulario de reserva ---------- */
   var F = {};
-  function fillSelects() {
-    var sel = $("#f-paquete"); if (!sel) return;
-    var v = sel.value || "vuelo";
-    sel.textContent = "";
-    DATA.paquetes.forEach(function (p) {
-      var o = el("option", "", p[lang].nombre + " — " + money(p.precio) + (p.porPersona ? " / " + t("porPersona") : ""));
-      o.value = p.id; sel.appendChild(o);
+  var MAXP = 15;
+  var SHORT = { es: { vuelo: "Vuelo", aventura: "Aventura", cumple: "Cumpleaños", pedida: "Pedida / novia" }, en: { vuelo: "Flight", aventura: "Adventure", cumple: "Birthday", pedida: "Proposal" } };
+  function pkgLabel(p) { return ((SHORT[lang] || SHORT.es)[p.id] || p[lang].nombre) + " · " + money(p.precio); }
+  function rows() { return $$("#peopleList .person"); }
+  function people() {
+    return rows().map(function (r) {
+      return { nombre: $(".p-name", r).value.trim().replace(/\s+/g, " "), paquete: $(".p-pkg", r).value };
     });
-    sel.value = v;
   }
-  function pax() { var p = pkg(F.paquete.value); if (p && p.fijo) return p.fijo; var n = parseInt(F.pasajeros.value, 10); return isNaN(n) ? 1 : n; }
-  function updatePax() {
-    var p = pkg(F.paquete.value); if (!p) return;
-    if (p.fijo) { F.pasajeros.value = p.fijo; F.pasajeros.readOnly = true; $("#pMinus").disabled = true; $("#pPlus").disabled = true; }
-    else {
-      F.pasajeros.readOnly = false;
-      var n = Math.min(p.max, Math.max(1, pax())); F.pasajeros.value = n;
-      $("#pMinus").disabled = n <= 1; $("#pPlus").disabled = n >= p.max;
-    }
+  function fillRowSelect(sel, v) {
+    sel.textContent = "";
+    DATA.paquetes.forEach(function (p) { var o = el("option", "", pkgLabel(p)); o.value = p.id; sel.appendChild(o); });
+    sel.value = v || "vuelo";
+  }
+  function fillSelects() { rows().forEach(function (r) { var s = $(".p-pkg", r); fillRowSelect(s, s.value); }); renumberPeople(); }
+  function addPerson(pkgId, nombre, silent) {
+    var list = $("#peopleList"); if (!list || rows().length >= MAXP) return null;
+    var li = el("li", "person");
+    var n = el("span", "p-n");
+    var name = el("input", "p-name"); name.type = "text"; name.maxLength = 80; name.autocomplete = "off";
+    if (nombre) name.value = nombre;
+    var sel = el("select", "p-pkg"); fillRowSelect(sel, pkgId || (rows().length ? $(".p-pkg", rows()[rows().length - 1]).value : "vuelo"));
+    var price = el("span", "p-price");
+    var rm = el("button", "p-rm"); rm.type = "button"; rm.innerHTML = "&times;";
+    rm.addEventListener("click", function () { if (rows().length > 1) { li.remove(); updateTotal(); } });
+    name.addEventListener("input", function () { name.dataset.manual = "1"; setErr("personas", false); });
+    sel.addEventListener("change", updateTotal);
+    li.appendChild(n); li.appendChild(name); li.appendChild(sel); li.appendChild(price); li.appendChild(rm);
+    list.appendChild(li);
     updateTotal();
+    if (!silent) name.focus({ preventScroll: true });
+    return li;
+  }
+  function renumberPeople() {
+    var rs = rows();
+    rs.forEach(function (r, i) {
+      $(".p-n", r).textContent = i + 1;
+      var nm = $(".p-name", r);
+      nm.placeholder = t("nombrePersona").replace("{n}", i + 1);
+      nm.setAttribute("aria-label", t("nombrePersona").replace("{n}", i + 1));
+      $(".p-pkg", r).setAttribute("aria-label", t("planPersona").replace("{n}", i + 1));
+      var rm = $(".p-rm", r); rm.setAttribute("aria-label", t("quitar") + " " + (i + 1)); rm.disabled = rs.length <= 1;
+      var p = pkg($(".p-pkg", r).value); $(".p-price", r).textContent = p ? money(p.precio) : "";
+    });
+    var add = $("#addPerson"); if (add) add.disabled = rs.length >= MAXP;
+  }
+  function pax() { return rows().length; }
+  function resetPeople(pkgId) { $("#peopleList").textContent = ""; addPerson(pkgId || "vuelo", "", true); syncFirstName(); }
+  function syncFirstName() {
+    var r = rows()[0]; if (!r || !F.nombre) return;
+    var nm = $(".p-name", r);
+    if (!nm.dataset.manual) nm.value = F.nombre.value.trim();
+  }
+  function totalOf(list) { return list.reduce(function (s, x) { var p = pkg(x.paquete); return s + (p ? p.precio : 0); }, 0); }
+  function groups(list) {
+    var g = {}, order = [];
+    list.forEach(function (x) { if (!g[x.paquete]) { g[x.paquete] = 0; order.push(x.paquete); } g[x.paquete]++; });
+    return order.map(function (id) { return { p: pkg(id), n: g[id] }; });
   }
   function updateTotal() {
-    if (!F.paquete) return;
-    var p = pkg(F.paquete.value); if (!p) return;
-    var n = pax();
-    $("#total").textContent = money(p.porPersona ? p.precio * n : p.precio) + " COP";
-    $("#totalNote").textContent = p.fijo ? t("pareja") + " · " + t("notaFijo") : t("notaPP").replace("{n}", n).replace("{p}", money(p.precio));
+    if (!$("#peopleList")) return;
+    renumberPeople();
+    var list = people(), box = $("#totalLines"); box.textContent = "";
+    groups(list).forEach(function (g) {
+      var li = el("li");
+      li.appendChild(el("span", "", g.p[lang].nombre + " × " + g.n));
+      li.appendChild(el("b", "", money(g.p.precio * g.n)));
+      box.appendChild(li);
+    });
+    $("#total").textContent = money(totalOf(list)) + " COP";
+    $("#totalNote").textContent = t("notaPersonas").replace("{n}", list.length);
   }
   function updateSendLabel() {
     var lbl = $("#sendLabel"); if (!lbl) return;
@@ -219,50 +263,68 @@
   }
   function choosePackage(id) {
     closeModal();
-    F.paquete.value = id; updatePax();
+    var rs = rows(), empty = rs.filter(function (r) { return !$(".p-name", r).value.trim(); });
+    var fresh = rs.length === 1 && !$(".p-name", rs[0]).dataset.manual;
+    if (fresh) {
+      $(".p-pkg", rs[0]).value = id;
+      if (id === "pedida") addPerson("pedida", "", true);
+    } else if (empty.length) {
+      $(".p-pkg", empty[0]).value = id;
+    } else {
+      addPerson(id, "", true);
+      if (id === "pedida") addPerson("pedida", "", true);
+    }
+    updateTotal();
     var target = window.innerWidth <= 960 ? $("#bookForm") : $("#reservar");
     target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    setTimeout(function () { F.nombre.focus({ preventScroll: true }); }, 700);
+    setTimeout(function () { (F.nombre.value ? $(".p-name", rows()[rows().length - 1]) : F.nombre).focus({ preventScroll: true }); }, 700);
   }
   function setErr(id, bad) { var w = $("#w-" + id); if (w) w.classList.toggle("bad", bad); return !bad; }
   function cleanPhone(v) { return v.replace(/[^0-9+]/g, ""); }
   function validate() {
     var ok = true;
+    syncFirstName();
     var nombre = F.nombre.value.trim().replace(/\s+/g, " ");
     ok = setErr("nombre", nombre.length < 3 || nombre.length > 80) && ok;
     ok = setErr("telefono", !/^\+?[0-9]{7,15}$/.test(cleanPhone(F.telefono.value))) && ok;
     ok = setErr("email", !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(F.email.value.trim()) || F.email.value.length > 120) && ok;
     var f = F.fecha.value;
     ok = setErr("fecha", !/^\d{4}-\d{2}-\d{2}$/.test(f) || f < today() || f > plusDays(365)) && ok;
-    var p = pkg(F.paquete.value), n = pax();
-    ok = setErr("pasajeros", !p || n < 1 || n > p.max) && ok;
+    var list = people(), badP = !list.length || list.length > MAXP;
+    rows().forEach(function (r, i) {
+      var bad = list[i].nombre.length < 2 || !pkg(list[i].paquete);
+      r.classList.toggle("bad", bad); if (bad) badP = true;
+    });
+    ok = setErr("personas", badP) && ok;
     ok = setErr("consent", !F.consent.checked) && ok;
     return ok;
   }
   function payload() {
+    var list = people();
     return {
-      paquete: F.paquete.value,
+      paquete: list[0].paquete,
+      personas: list,
       nombre: F.nombre.value.trim().replace(/\s+/g, " "),
       telefono: cleanPhone(F.telefono.value),
       email: F.email.value.trim().toLowerCase(),
       fecha_deseada: F.fecha.value,
-      pasajeros: pax(),
+      pasajeros: list.length,
+      total: totalOf(list),
       jornada: "sin_preferencia",
       observaciones: F.obs.value.trim() || null,
       idioma: lang
     };
   }
   function waMessage(d) {
-    var p = pkg(d.paquete), L = p[lang];
     var lines = [t("waHola"), "",
-      "• " + t("waPaquete") + ": " + L.nombre,
       "• " + t("waFecha") + ": " + prettyDate(d.fecha_deseada),
-      "• " + t("waPasajeros") + ": " + (p.fijo ? t("pareja") : d.pasajeros),
-      "• " + t("waNombre") + ": " + d.nombre,
+      "• " + t("waPersonas") + " (" + d.personas.length + "):"];
+    d.personas.forEach(function (x, i) { var p = pkg(x.paquete); lines.push("   " + (i + 1) + ". " + x.nombre + " — " + p[lang].nombre + " (" + money(p.precio) + ")"); });
+    lines.push("• " + t("waNombre") + ": " + d.nombre,
       "• " + t("waTel") + ": " + d.telefono,
-      "• " + t("waEmail") + ": " + d.email];
+      "• " + t("waEmail") + ": " + d.email);
     if (d.observaciones) lines.push("• " + t("waObs") + ": " + d.observaciones);
-    lines.push("• " + t("waTotal") + ": " + money(p.porPersona ? p.precio * d.pasajeros : p.precio) + " COP", "", t("waFin"));
+    lines.push("• " + t("waTotal") + ": " + money(totalOf(d.personas)) + " COP", "", t("waFin"));
     return lines.join("\n");
   }
   function showMsg(kind, text, waText) {
@@ -284,7 +346,7 @@
     if (F.web.value) return;                         /* trampa para robots */
     if (!validate()) { showMsg("is-error", t("revisa")); var b = $(".field.bad input, .field.bad select"); if (b) b.focus(); return; }
     var d = payload();
-    var key = [d.paquete, d.telefono, d.fecha_deseada].join("|");
+    var key = [d.personas.map(function (x) { return x.paquete; }).sort().join(","), d.telefono, d.fecha_deseada].join("|");
     var last = {}; try { last = JSON.parse(sessionStorage.getItem("hp_last") || "{}"); } catch (x) {}
     if (last.key === key && Date.now() - last.at < 10 * 60 * 1000) { showMsg("is-info", t("dup"), waMessage(d)); return; }
 
@@ -296,13 +358,13 @@
     }
     sending = true;
     var btn = $("#sendBtn"), lbl = $("#sendLabel"); btn.disabled = true; lbl.textContent = t("enviando");
-    sb.from("reservas").insert(d).then(function (res) {
+    sb.from("reservas").insert(sbRow(d)).then(function (res) {
       sending = false; btn.disabled = false; lbl.textContent = DATA.en && lang === "en" ? DATA.en["f.enviar"] : lbl.dataset.es;
       if (!res.error) {
         try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
         var wm2 = waMessage(d);
         showMsg("is-ok", t("ok"), wm2);
-        F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+        F.form.reset(); resetPeople(d.paquete);
         goWhatsApp(wm2);
         return;
       }
@@ -315,6 +377,12 @@
       sending = false; btn.disabled = false; lbl.textContent = lbl.dataset.es;
       showMsg("is-error", t("error"), waMessage(d));
     });
+  }
+  function sbRow(d) {
+    var det = d.personas.map(function (x, i) { return (i + 1) + ". " + x.nombre + " — " + pkg(x.paquete)[lang].nombre; }).join("; ");
+    return { paquete: d.paquete, nombre: d.nombre, telefono: d.telefono, email: d.email, fecha_deseada: d.fecha_deseada,
+      pasajeros: Math.min(d.pasajeros, 10), jornada: d.jornada, idioma: d.idioma,
+      observaciones: ((d.observaciones ? d.observaciones + " | " : "") + t("waPersonas") + ": " + det).slice(0, 500) };
   }
   /* ---------- envío a Google Sheets ---------- */
   function sendToSheets(d, key) {
@@ -331,7 +399,7 @@
           try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
           var wm = waMessage(d);
           showMsg("is-ok", t("ok"), wm);
-          F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+          F.form.reset(); resetPeople(d.paquete);
           goWhatsApp(wm);
           return;
         }
@@ -346,15 +414,13 @@
 
   function initForm() {
     F.form = $("#bookForm"); if (!F.form) return;
-    F.paquete = $("#f-paquete"); F.nombre = $("#f-nombre"); F.telefono = $("#f-telefono"); F.email = $("#f-email");
-    F.fecha = $("#f-fecha"); F.pasajeros = $("#f-pasajeros"); F.obs = $("#f-obs");
+    F.nombre = $("#f-nombre"); F.telefono = $("#f-telefono"); F.email = $("#f-email");
+    F.fecha = $("#f-fecha"); F.obs = $("#f-obs");
     F.consent = $("#f-consent"); F.web = $("#f-web");
     F.fecha.min = today(); F.fecha.max = plusDays(365);
-    fillSelects(); updatePax();
-    F.paquete.addEventListener("change", updatePax);
-    F.pasajeros.addEventListener("input", updatePax);
-    $("#pMinus").addEventListener("click", function () { F.pasajeros.value = pax() - 1; updatePax(); });
-    $("#pPlus").addEventListener("click", function () { F.pasajeros.value = pax() + 1; updatePax(); });
+    resetPeople("vuelo");
+    $("#addPerson").addEventListener("click", function () { addPerson(); });
+    F.nombre.addEventListener("input", function () { syncFirstName(); updateTotal(); });
     ["nombre", "telefono", "email", "fecha"].forEach(function (k) { F[k].addEventListener("input", function () { setErr(k, false); }); });
     F.consent.addEventListener("change", function () { setErr("consent", false); });
     F.form.addEventListener("submit", submit);

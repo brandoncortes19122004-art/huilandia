@@ -237,7 +237,7 @@
         <p class="kicker"><span>05</span><span data-i18n="res.kicker">Reserva</span></p>
         <h2 id="res-title" class="display" data-i18n="res.title">Solicita tu vuelo en un minuto.</h2>
         <ol class="steps">
-          <li><strong data-i18n="res.s1t">Envías tu solicitud</strong><span data-i18n="res.s1">Eliges paquete, fecha y número de pasajeros.</span></li>
+          <li><strong data-i18n="res.s1t">Envías tu solicitud</strong><span data-i18n="res.s1">Eliges la fecha y registras a cada persona con su plan.</span></li>
           <li><strong data-i18n="res.s2t">Verificamos</strong><span data-i18n="res.s2">Revisamos la disponibilidad y las condiciones del clima para esa fecha.</span></li>
           <li><strong data-i18n="res.s3t">Te confirmamos</strong><span data-i18n="res.s3">Te contactamos por WhatsApp o teléfono para confirmar o proponer otra opción.</span></li>
           <li><strong data-i18n="res.s4t">Vuelas</strong><span data-i18n="res.s4">Llegas al punto de despegue y tu piloto te prepara para el vuelo.</span></li>
@@ -246,13 +246,10 @@
       </div>
 
       <form class="form" id="bookForm" novalidate>
-        <div class="field">
-          <label for="f-paquete" data-i18n="f.paquete">Paquete</label>
-          <select id="f-paquete" name="paquete" required></select>
-        </div>
+        <p class="form-step" data-i18n="f.paso1">1 · Tus datos</p>
         <div class="row2">
           <div class="field" id="w-nombre">
-            <label for="f-nombre" data-i18n="f.nombre">Nombre completo</label>
+            <label for="f-nombre" data-i18n="f.nombre">Tu nombre (quien reserva)</label>
             <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
             <p class="err" data-i18n="e.nombre">Escribe tu nombre completo.</p>
           </div>
@@ -262,26 +259,27 @@
             <p class="err" data-i18n="e.telefono">Escribe un número válido (7 a 15 dígitos).</p>
           </div>
         </div>
-        <div class="field" id="w-email">
-          <label for="f-email" data-i18n="f.email">Correo electrónico</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-          <p class="err" data-i18n="e.email">Escribe un correo válido.</p>
-        </div>
         <div class="row2">
+          <div class="field" id="w-email">
+            <label for="f-email" data-i18n="f.email">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+            <p class="err" data-i18n="e.email">Escribe un correo válido.</p>
+          </div>
           <div class="field" id="w-fecha">
             <label for="f-fecha" data-i18n="f.fecha">Fecha deseada</label>
             <input id="f-fecha" name="fecha" type="date" required>
             <p class="err" data-i18n="e.fecha">Elige una fecha desde hoy y hasta un año.</p>
           </div>
-          <div class="field" id="w-pasajeros">
-            <label for="f-pasajeros" data-i18n="f.pasajeros">Pasajeros</label>
-            <div class="stepper">
-              <button type="button" id="pMinus" aria-label="Menos pasajeros">−</button>
-              <input id="f-pasajeros" name="pasajeros" type="number" min="1" max="10" value="1" inputmode="numeric" required>
-              <button type="button" id="pPlus" aria-label="Más pasajeros">+</button>
-            </div>
-          </div>
         </div>
+
+        <fieldset class="people field" id="w-personas">
+          <legend class="form-step" data-i18n="f.paso2">2 · ¿Quiénes vuelan?</legend>
+          <p class="people-hint" data-i18n="f.personasHint">Registra a cada persona y elige su plan. Pueden mezclar planes: por ejemplo, la pedida para la pareja y vuelos para los acompañantes.</p>
+          <ol class="people-list" id="peopleList"></ol>
+          <button type="button" class="people-add" id="addPerson"><span aria-hidden="true">+</span> <span data-i18n="f.agregar">Agregar persona</span></button>
+          <p class="err" data-i18n="e.personas">Escribe el nombre de cada persona (mínimo 2 letras).</p>
+        </fieldset>
+
         <div class="field">
           <label for="f-obs"><span data-i18n="f.obs">Observaciones</span> <span class="opt" data-i18n="f.opt">(opcional)</span></label>
           <textarea id="f-obs" name="observaciones" maxlength="500" rows="3"></textarea>
@@ -292,8 +290,8 @@
           <p class="err" data-i18n="e.consent">Debes aceptar para enviar la solicitud.</p>
         </div>
         <div class="total">
-          <span data-i18n="f.total">Total estimado</span>
-          <strong id="total">$265.000</strong>
+          <ul class="total-lines" id="totalLines"></ul>
+          <div class="total-row"><span data-i18n="f.total">Total estimado</span><strong id="total">$265.000</strong></div>
           <small id="totalNote"></small>
         </div>
         <ul class="assure">

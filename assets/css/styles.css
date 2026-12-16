@@ -446,3 +446,39 @@ body.menu-open .mbar, body.menu-open .fab, body.modal-open .fab { opacity: 0; vi
 .glider { z-index: 1; opacity: .92; }
 main .wrap, .hero-in, .hero-foot, .contact-in { position: relative; z-index: 2; }
 .glider-img { display: block; will-change: transform; }
+
+/* =====================================================================
+   RESERVA: registro de varias personas con planes distintos
+   ===================================================================== */
+.form-step { font-family: var(--cond); font-weight: 500; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 4px 0 2px; }
+.people { border: 0; padding: 0; margin: 6px 0 0; min-width: 0; }
+.people legend { padding: 0; margin-bottom: 4px; }
+.people-hint { font-size: .86rem; color: var(--muted); margin-bottom: 12px; }
+.people-list { list-style: none; display: grid; gap: 10px; }
+.person { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; animation: person-in .35s var(--ease); }
+@keyframes person-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.person.bad { border-color: #B3261E; }
+.person.bad .p-name { border-color: #B3261E; }
+.p-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--cond); font-weight: 600; font-size: .95rem; color: #fff; background: var(--teal); }
+.people .p-name, .people .p-pkg { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: .95rem; }
+.people .p-name:focus, .people .p-pkg:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(27,123,123,.14); }
+.p-price { display: none; }
+.p-rm { width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+.p-rm:hover:not(:disabled) { background: #FBE9E7; color: #B3261E; }
+.p-rm:disabled { opacity: .3; cursor: not-allowed; }
+.people-add { margin-top: 12px; width: 100%; min-height: 48px; border: 1.5px dashed var(--teal); border-radius: 10px; color: var(--teal); font-weight: 600; background: rgba(27,123,123,.04); transition: background-color .25s; }
+.people-add:hover:not(:disabled) { background: rgba(27,123,123,.1); }
+.people-add:disabled { opacity: .4; cursor: not-allowed; }
+.people.bad > .err { display: block; }
+.total { display: block; }
+.total-lines { list-style: none; display: grid; gap: 4px; margin-bottom: 10px; font-size: .92rem; }
+.total-lines li { display: flex; justify-content: space-between; gap: 12px; }
+.total-lines b { font-weight: 600; }
+.total-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.total small { display: block; margin-top: 2px; }
+@media (max-width: 560px) {
+  .person { grid-template-columns: 30px minmax(0, 1fr) 40px; }
+  .person .p-pkg { grid-column: 2 / 3; grid-row: 2; }
+  .person .p-rm { grid-row: 1; grid-column: 3; }
+}
+.total .total-lines span { font-size: .92rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }

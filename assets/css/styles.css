@@ -391,3 +391,58 @@ body.menu-open .mbar, body.menu-open .fab, body.modal-open .fab { opacity: 0; vi
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   PLANES ESPECIALES — pedida, cumpleaños, aventura
+   ===================================================================== */
+.specials { background:
+  radial-gradient(60% 50% at 0% 0%, rgba(220,138,51,.12), transparent 70%),
+  radial-gradient(50% 45% at 100% 100%, rgba(29,158,64,.10), transparent 70%), var(--paper); }
+.sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(36px, 5vw, 56px); }
+.sp { --c1: var(--orange); --c2: var(--orange-deep); position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -18px rgba(15,76,76,.35); transition: transform .5s var(--ease), box-shadow .5s var(--ease); isolation: isolate; }
+.sp::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--c1), var(--c2)); z-index: 3; }
+.sp:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -22px rgba(15,76,76,.5); }
+.sp-pedida { --c1: #E0457B; --c2: var(--orange); }
+.sp-cumple { --c1: var(--yellow); --c2: var(--orange); }
+.sp-aventura { --c1: var(--lime); --c2: var(--green); }
+.sp-media { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: 4 / 3.2; background: var(--ink); cursor: pointer; overflow: hidden; }
+.sp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.sp:hover .sp-media img { transform: scale(1.07); }
+.sp-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(10,30,30,.45)); pointer-events: none; }
+/* brillo que cruza la foto */
+.sp-media::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: 2; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-18deg); animation: sp-shine 5.5s ease-in-out infinite; }
+.sp-cumple .sp-media::before { animation-delay: 1.8s; }
+.sp-aventura .sp-media::before { animation-delay: 3.6s; }
+@keyframes sp-shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.sp-badge { position: absolute; top: 18px; left: 16px; z-index: 3; padding: 7px 14px; border-radius: 999px; font-family: var(--cond); font-weight: 500; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(90deg, var(--c1), var(--c2)); box-shadow: 0 6px 16px -4px rgba(0,0,0,.35); animation: sp-pulse 2.6s ease-in-out infinite; }
+.sp-cumple .sp-badge { color: var(--ink); }
+@keyframes sp-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.sp-body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 26px; }
+.sp-kick { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--c2); }
+.sp-pedida .sp-kick { color: #C2305F; }
+.sp-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.15; margin: 6px 0 10px; }
+.sp-hook { color: var(--muted); font-size: .95rem; }
+.sp-inc { list-style: none; display: grid; gap: 7px; margin: 16px 0 20px; font-size: .9rem; }
+.sp-inc li { display: flex; gap: 10px; align-items: baseline; }
+.sp-inc li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); transform: translateY(-1px); }
+.sp-foot { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 10px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.sp-price strong { font-family: var(--cond); font-weight: 600; font-size: 2.2rem; line-height: 1; }
+.sp-price span { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; }
+.sp .sp-go { width: 100%; justify-content: center; background: linear-gradient(90deg, var(--c1), var(--c2)); border-color: transparent; color: #fff; }
+.sp-cumple .sp-go { color: var(--ink); }
+.sp .sp-go:hover { filter: brightness(1.06); }
+.sp-more { font-size: .88rem; font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; justify-self: center; padding: 4px; }
+@media (max-width: 960px) { .sp-grid { grid-template-columns: 1fr 1fr; } .sp-aventura { grid-column: 1 / -1; } .sp-aventura .sp-media { aspect-ratio: 16 / 7; } }
+@media (max-width: 640px) { .sp-grid { grid-template-columns: 1fr; } .sp-aventura .sp-media { aspect-ratio: 4 / 3.2; } }
+@media (prefers-reduced-motion: reduce) { .sp-badge, .sp-media::before { animation: none; } }
+
+/* Acentos de color en la lista de precios para los planes especiales */
+/* =====================================================================
+   PARAPENTE DEL SCROLL: vuela por DETRÁS del texto y los botones
+   ===================================================================== */
+.glider { z-index: 1; opacity: .92; }
+main .wrap, .hero-in, .hero-foot, .contact-in { position: relative; z-index: 2; }
+.glider-img { display: block; will-change: transform; }

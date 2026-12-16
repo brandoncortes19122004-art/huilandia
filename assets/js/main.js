@@ -47,7 +47,7 @@
     });
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     $$(".js-wa").forEach(function (a) { a.href = waLink(t("waGeneral")); });
-    renderOffers(); renderFaq(); fillSelects(); updateTotal(); updateSendLabel();
+    renderOffers(); renderSpecials(); renderFaq(); fillSelects(); updateTotal(); updateSendLabel();
     if (currentPkg) fillModal(currentPkg, true);
     try { localStorage.setItem("hp_lang", lang); } catch (e) {}
   }
@@ -82,6 +82,45 @@
       side.appendChild(b1); side.appendChild(b2);
       art.appendChild(media); art.appendChild(body); art.appendChild(side);
       box.appendChild(art);
+    });
+  }
+
+  /* ---------- planes especiales (pedida, cumpleaños, aventura) ---------- */
+  function renderSpecials() {
+    var box = $("#specials"); if (!box) return;
+    box.textContent = "";
+    ["pedida", "cumple", "aventura"].forEach(function (id) {
+      var p = pkg(id); if (!p || !p.especial) return;
+      var L = p[lang], E = p.especial[lang];
+      var card = el("article", "sp sp-" + id);
+      var media = el("div", "sp-media");
+      (p.especial.fotos || p.fotos.slice(0, 2)).forEach(function (src, k) {
+        var img = el("img"); img.src = src; img.alt = k ? "" : L.nombre; img.loading = "lazy"; img.decoding = "async"; img.width = 300; img.height = 400;
+        media.appendChild(img);
+      });
+      media.addEventListener("click", function () { openModal(id); });
+      card.appendChild(media);
+      card.appendChild(el("span", "sp-badge", E.badge));
+      var body = el("div", "sp-body");
+      body.appendChild(el("p", "sp-kick", L.tag));
+      body.appendChild(el("h3", "sp-title", L.nombre));
+      body.appendChild(el("p", "sp-hook", E.hook));
+      var ul = el("ul", "sp-inc");
+      E.destacados.forEach(function (x) { ul.appendChild(el("li", "", x)); });
+      body.appendChild(ul);
+      var foot = el("div", "sp-foot");
+      var pr = el("p", "sp-price");
+      pr.appendChild(el("strong", "", money(p.precio)));
+      pr.appendChild(el("span", "", "COP · " + (p.porPersona ? t("porPersona") : t("valorPaquete"))));
+      foot.appendChild(pr);
+      var go = el("button", "btn btn-primary sp-go"); go.type = "button"; go.textContent = E.cta;
+      go.addEventListener("click", function () { choosePackage(id); });
+      var more = el("button", "sp-more"); more.type = "button"; more.textContent = t("verDetalles");
+      more.addEventListener("click", function () { openModal(id); });
+      foot.appendChild(go); foot.appendChild(more);
+      body.appendChild(foot);
+      card.appendChild(body);
+      box.appendChild(card);
     });
   }
 
@@ -155,9 +194,6 @@
       o.value = p.id; sel.appendChild(o);
     });
     sel.value = v;
-    var jr = $("#f-jornada"), jv = jr.value || "sin_preferencia"; jr.textContent = "";
-    Object.keys(t("jornadas")).forEach(function (k) { var o = el("option", "", t("jornadas")[k]); o.value = k; jr.appendChild(o); });
-    jr.value = jv;
   }
   function pax() { var p = pkg(F.paquete.value); if (p && p.fijo) return p.fijo; var n = parseInt(F.pasajeros.value, 10); return isNaN(n) ? 1 : n; }
   function updatePax() {
@@ -211,7 +247,7 @@
       email: F.email.value.trim().toLowerCase(),
       fecha_deseada: F.fecha.value,
       pasajeros: pax(),
-      jornada: F.jornada.value,
+      jornada: "sin_preferencia",
       observaciones: F.obs.value.trim() || null,
       idioma: lang
     };
@@ -221,7 +257,6 @@
     var lines = [t("waHola"), "",
       "• " + t("waPaquete") + ": " + L.nombre,
       "• " + t("waFecha") + ": " + prettyDate(d.fecha_deseada),
-      "• " + t("waJornada") + ": " + t("jornadas")[d.jornada],
       "• " + t("waPasajeros") + ": " + (p.fijo ? t("pareja") : d.pasajeros),
       "• " + t("waNombre") + ": " + d.nombre,
       "• " + t("waTel") + ": " + d.telefono,
@@ -306,7 +341,7 @@
   function initForm() {
     F.form = $("#bookForm"); if (!F.form) return;
     F.paquete = $("#f-paquete"); F.nombre = $("#f-nombre"); F.telefono = $("#f-telefono"); F.email = $("#f-email");
-    F.fecha = $("#f-fecha"); F.pasajeros = $("#f-pasajeros"); F.jornada = $("#f-jornada"); F.obs = $("#f-obs");
+    F.fecha = $("#f-fecha"); F.pasajeros = $("#f-pasajeros"); F.obs = $("#f-obs");
     F.consent = $("#f-consent"); F.web = $("#f-web");
     F.fecha.min = today(); F.fecha.max = plusDays(365);
     fillSelects(); updatePax();
@@ -455,6 +490,18 @@
 
       return function () { gsap.set(glider, { clearProps: "all" }); };
     });
+
+    /* Interactivo: el parapente se inclina y se desplaza suavemente con el cursor */
+    var gi = glider.querySelector(".glider-img");
+    if (gi && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var qx = gsap.quickTo(gi, "x", { duration: 1.4, ease: "power3.out" });
+      var qy = gsap.quickTo(gi, "y", { duration: 1.4, ease: "power3.out" });
+      var qr = gsap.quickTo(gi, "rotation", { duration: 1.6, ease: "power3.out" });
+      window.addEventListener("pointermove", function (e) {
+        var nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+        qx(nx * 70); qy(ny * 50); qr(nx * 10);
+      }, { passive: true });
+    }
   }
 
   /* ---------- arranque ---------- */

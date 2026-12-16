@@ -204,6 +204,18 @@
     </div>
   </section>
 
+  <!-- ============ PLANES ESPECIALES ============ -->
+  <section class="section specials" id="planes" aria-labelledby="planes-title">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="kicker"><span>04</span><span data-i18n="planes.kicker">Planes especiales</span></p>
+        <h2 id="planes-title" class="display" data-i18n="planes.title">Más que un vuelo: un momento que no se olvida.</h2>
+        <p class="lead" data-i18n="planes.lead">Sorprende a tu pareja, celebra tu cumpleaños en el aire o vive el día completo de aventura en la Mano del Gigante.</p>
+      </div>
+      <div class="sp-grid" id="specials"></div>
+    </div>
+  </section>
+
   <!-- ============ 5. VUELOS Y PRECIOS ============ -->
   <section class="section section-sand" id="vuelos" aria-labelledby="vuelos-title">
     <div class="wrap">
@@ -255,7 +267,7 @@
           <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
           <p class="err" data-i18n="e.email">Escribe un correo válido.</p>
         </div>
-        <div class="row3">
+        <div class="row2">
           <div class="field" id="w-fecha">
             <label for="f-fecha" data-i18n="f.fecha">Fecha deseada</label>
             <input id="f-fecha" name="fecha" type="date" required>
@@ -268,10 +280,6 @@
               <input id="f-pasajeros" name="pasajeros" type="number" min="1" max="10" value="1" inputmode="numeric" required>
               <button type="button" id="pPlus" aria-label="Más pasajeros">+</button>
             </div>
-          </div>
-          <div class="field">
-            <label for="f-jornada" data-i18n="f.jornada">Jornada preferida</label>
-            <select id="f-jornada" name="jornada"></select>
           </div>
         </div>
         <div class="field">
@@ -397,7 +405,7 @@
 
 <!-- Parapente animado (fotografía real, fondo transparente) -->
 <div class="glider" id="glider" aria-hidden="true">
-  <img src="assets/img/parapente-640.webp" srcset="assets/img/parapente-320.webp 320w, assets/img/parapente-640.webp 640w" sizes="(max-width: 700px) 120px, 200px" width="640" height="1078" alt="" decoding="async">
+  <img class="glider-img" src="assets/img/parapente-640.webp" srcset="assets/img/parapente-320.webp 320w, assets/img/parapente-640.webp 640w" sizes="(max-width: 700px) 120px, 200px" width="640" height="1078" alt="" decoding="async">
 </div>
 
 <!-- Detalle de paquete -->

@@ -24,6 +24,13 @@ HUILANDIA.paquetes = [
   },
   {
     id: "aventura", precio: 340000, porPersona: true, max: 10,
+    especial: {
+      fotos: ["assets/img/av-deslizador-600.webp", "assets/img/mano-familia-800.webp"],
+      es: { badge: "Día completo", cta: "Quiero la aventura", hook: "Mirador, deslizador arcoíris, parque de cuerdas y vuelo en parapente: todo el día en la Mano del Gigante.",
+            destacados: ["Mirador Mano del Gigante", "Deslizador arcoíris", "Parque de cuerdas", "Vuelo en parapente"] },
+      en: { badge: "Full day", cta: "I want the adventure", hook: "Viewpoint, rainbow slide, ropes park and a paragliding flight: a full day at the Mano del Gigante.",
+            destacados: ["Mano del Gigante viewpoint", "Rainbow slide", "Ropes park", "Paragliding flight"] }
+    },
     fotos: ["assets/img/av-deslizador-600.webp", "assets/img/mano-amigas-800.webp", "assets/img/av-cuerdas-600.webp"],
     es: {
       nombre: "Paquete Aventura", tag: "Día completo",
@@ -40,6 +47,13 @@ HUILANDIA.paquetes = [
   },
   {
     id: "cumple", precio: 340000, porPersona: true, max: 10,
+    especial: {
+      fotos: ["assets/img/cu-letrero-600.webp", "assets/img/cu-vuelo-600.webp"],
+      es: { badge: "Celebra volando", cta: "Celebrar mi cumpleaños", hook: "Un cumpleaños que nadie va a olvidar: vuelo, pastel y letrero gigante de feliz cumpleaños en la montaña.",
+            destacados: ["Letrero gigante de \"Feliz cumpleaños\"", "Pastel de cumpleaños", "Invitación virtual", "Vuelo con video 360°"] },
+      en: { badge: "Celebrate flying", cta: "Celebrate my birthday", hook: "A birthday no one will forget: a flight, a cake and a giant sign on the mountain.",
+            destacados: ["Giant \"Happy birthday\" sign", "Birthday cake", "Virtual invitation", "Flight with 360° video"] }
+    },
     fotos: ["assets/img/cu-letrero-600.webp", "assets/img/cu-vuelo-600.webp", "assets/img/cu-pastel-600.webp"],
     es: {
       nombre: "Paquete Cumpleaños", tag: "Celebración",
@@ -56,18 +70,25 @@ HUILANDIA.paquetes = [
   },
   {
     id: "pedida", precio: 380000, porPersona: false, max: 2, fijo: 2,
+    especial: {
+      fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
+      es: { badge: "Di que sí", cta: "Preparar la sorpresa", hook: "Hazle la pregunta frente a todo el valle del Huila: matrimonio o noviazgo, con letrero gigante, flores y todo grabado en 360°.",
+            destacados: ["Letrero gigante con tu pregunta", "Ramo de flores", "Fotos y video 360°", "Precio para la pareja"] },
+      en: { badge: "Say yes", cta: "Plan the surprise", hook: "Pop the question in front of the whole Huila valley: marriage or dating, with a giant sign, flowers and everything filmed in 360°.",
+            destacados: ["Giant sign with your question", "Bouquet of flowers", "360° photos and video", "Price for the couple"] }
+    },
     fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
     es: {
-      nombre: "Pedida de mano", tag: "Momento especial",
+      nombre: "Pedida de mano o de novia", tag: "Momento especial",
       corto: "Letrero gigante, ramo de flores y todo grabado en 360°.",
-      desc: "Prepara la pregunta más importante en la montaña: letrero gigante \"¿Te quieres casar conmigo?\", ramo de flores y fotos y videos en 360°.",
-      incluye: ["Letrero \"¿Te quieres casar conmigo?\"", "Ramo de flores", "Fotos y videos con cámara 360°", "Ingresos al mirador", "Traslados internos"]
+      desc: "Prepara la pregunta más importante en la montaña: letrero gigante \"¿Te quieres casar conmigo?\" o \"¿Quieres ser mi novia?\", ramo de flores y fotos y videos en 360°.",
+      incluye: ["Letrero \"¿Te quieres casar conmigo?\" o \"¿Quieres ser mi novia?\"", "Ramo de flores", "Fotos y videos con cámara 360°", "Ingresos al mirador", "Traslados internos"]
     },
     en: {
-      nombre: "Marriage proposal", tag: "Special moment",
+      nombre: "Proposal: marriage or dating", tag: "Special moment",
       corto: "Giant sign, bouquet of flowers and everything filmed in 360°.",
-      desc: "Ask the big question on the mountain: a giant \"Will you marry me?\" sign, a bouquet of flowers and 360° photos and videos.",
-      incluye: ["\"Will you marry me?\" sign", "Bouquet of flowers", "360° camera photos and videos", "Viewpoint entrance", "Internal transfers"]
+      desc: "Ask the big question on the mountain: a giant \"Will you marry me?\" or \"Will you be my girlfriend?\" sign, a bouquet of flowers and 360° photos and videos.",
+      incluye: ["\"Will you marry me?\" or \"Will you be my girlfriend?\" sign", "Bouquet of flowers", "360° camera photos and videos", "Viewpoint entrance", "Internal transfers"]
     }
   }
 ];
@@ -142,6 +163,9 @@ HUILANDIA.en = {
   "why.4t": "A unique view of Huila", "why.4": "The valley, the reservoirs and the Giant's Hand from the air.",
   "band.title": "Your flight over Huila starts with a message.",
   "band.sub": "From COP 265,000 per person. Flights depend on the wind: book ahead to secure your date.",
+  "planes.kicker": "Special plans",
+  "planes.title": "More than a flight: a moment you won't forget.",
+  "planes.lead": "Surprise your partner, celebrate your birthday in the air or live a full adventure day at the Mano del Gigante.",
   "band.wa": "Ask on WhatsApp", "cta.reservarVuelo": "Book my flight",
   "assure.1": "No payment to send the request", "assure.2": "We confirm on WhatsApp or by phone", "assure.3": "Date subject to weather conditions",
   "hero.from": "From", "hero.pp": "COP per person",

@@ -103,9 +103,10 @@
       <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">Ya conoces la Mano del Gigante.<span>Ahora descúbrela desde el aire.</span></h1>
       <p class="hero-sub" data-i18n="hero.sub">Vuelos en parapente biplaza sobre el valle del Huila, con piloto certificado, póliza de asistencia médica y tus fotos y video del vuelo.</p>
       <div class="hero-cta">
-        <a href="#reservar" class="btn btn-primary"><span data-i18n="hero.cta1">Solicitar reserva</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#reservar" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#vuelos" class="btn btn-ghost"><span data-i18n="hero.cta2">Ver vuelos y precios</span></a>
       </div>
+      <p class="hero-assure" data-i18n="hero.assure">Solicitar no tiene costo · Te confirmamos por WhatsApp</p>
     </div>
     <div class="hero-foot">
       <div class="wrap hero-foot-in">
@@ -137,6 +138,19 @@
         <img src="assets/img/vuelo-quimbo-1000.webp" srcset="assets/img/vuelo-quimbo-600.webp 600w, assets/img/vuelo-quimbo-1000.webp 1000w" sizes="(max-width: 860px) 100vw, 45vw" width="1000" height="1501" loading="lazy" decoding="async" alt="Parapente rosado volando sobre el valle con el embalse al fondo">
         <figcaption data-i18n="exp.cap">Vuelo sobre el valle del Huila.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ============ POR QUÉ HUILANDIA ============ -->
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" class="sr-only" data-i18n="why.title">Por qué volar con Huilandia Parapente</h2>
+      <ul class="why-grid">
+        <li class="reveal"><span class="why-n">01</span><strong data-i18n="why.1t">Pilotos certificados</strong><p data-i18n="why.1">Vuelas en biplaza con un piloto que controla el parapente de principio a fin.</p></li>
+        <li class="reveal"><span class="why-n">02</span><strong data-i18n="why.2t">Asistencia médica incluida</strong><p data-i18n="why.2">Póliza Colasistencia Vuelo: hasta $35.000.000 en asistencia médica por accidente.</p></li>
+        <li class="reveal"><span class="why-n">03</span><strong data-i18n="why.3t">Tu vuelo en video</strong><p data-i18n="why.3">Fotos y videos con GoPro o cámara 360° para revivirlo y compartirlo.</p></li>
+        <li class="reveal"><span class="why-n">04</span><strong data-i18n="why.4t">Una vista única del Huila</strong><p data-i18n="why.4">El valle, los embalses y la Mano del Gigante desde el aire.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -172,6 +186,20 @@
         <button type="button" class="g g-tall reveal" data-full="assets/img/antes-del-vuelo-1000.webp"><img src="assets/img/antes-del-vuelo-600.webp" width="600" height="736" loading="lazy" decoding="async" alt="Pasajera lista para volar frente a la vela del parapente"></button>
         <button type="button" class="g g-wide reveal" data-full="assets/img/mano-amigas-1400.webp"><img src="assets/img/mano-amigas-800.webp" width="800" height="584" loading="lazy" decoding="async" alt="Dos amigas en la Mano del Gigante con la bandera de Colombia"></button>
         <button type="button" class="g reveal" data-full="assets/img/vuelo-ozone-600.webp"><img src="assets/img/vuelo-ozone-600.webp" width="600" height="901" loading="lazy" decoding="async" alt="Parapente biplaza morado y azul en vuelo"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LLAMADO A LA ACCIÓN ============ -->
+  <section class="band" aria-labelledby="band-title">
+    <div class="wrap band-in reveal">
+      <div>
+        <h2 id="band-title" class="band-title" data-i18n="band.title">Tu vuelo sobre el Huila empieza con un mensaje.</h2>
+        <p data-i18n="band.sub">Desde $265.000 por persona. Los vuelos dependen del viento: reserva con anticipación para asegurar tu fecha.</p>
+      </div>
+      <div class="band-cta">
+        <a href="#reservar" class="btn btn-primary"><span data-i18n="cta.reservarVuelo">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost js-wa" href="https://wa.me/573232254130" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="band.wa">Preguntar por WhatsApp</span></a>
       </div>
     </div>
   </section>
@@ -260,7 +288,12 @@
           <strong id="total">$265.000</strong>
           <small id="totalNote"></small>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" id="sendBtn"><span id="sendLabel" data-i18n="f.enviar">Enviar solicitud</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <ul class="assure">
+          <li data-i18n="assure.1">Sin pago al enviar la solicitud</li>
+          <li data-i18n="assure.2">Te confirmamos por WhatsApp o teléfono</li>
+          <li data-i18n="assure.3">Fecha sujeta a las condiciones del clima</li>
+        </ul>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="sendBtn"><span id="sendLabel" data-i18n="f.enviar">Enviar solicitud</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>

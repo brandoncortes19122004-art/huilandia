@@ -74,6 +74,7 @@
       price.appendChild(el("strong", "", money(p.precio)));
       price.appendChild(el("span", "", "COP · " + (p.porPersona ? t("porPersona") : t("valorPaquete"))));
       side.appendChild(price);
+      if (p.porPersona) side.appendChild(el("p", "offer-pair", t("pareja2") + ": " + money(p.precio * 2)));
       var b1 = el("button", "btn btn-line btn-sm"); b1.type = "button"; b1.textContent = t("verDetalles");
       b1.addEventListener("click", function () { openModal(p.id); });
       var b2 = el("button", "btn btn-primary btn-sm"); b2.type = "button"; b2.textContent = t("reservar");
@@ -336,7 +337,7 @@
   /* ---------- video ---------- */
   function initVideo() {
     var sec = $("#video"), src = CFG.video;
-    function hide() { if (sec) sec.remove(); $$(".js-video-link").forEach(function (a) { a.remove(); }); refreshTriggers(); }
+    function hide() { if (sec) sec.remove(); $$(".js-video-link").forEach(function (a) { a.remove(); }); renumber(); refreshTriggers(); }
     if (!sec || !src) return hide();
     fetch(src, { method: "HEAD" }).then(function (r) {
       var type = r.headers.get("content-type") || "";
@@ -352,6 +353,10 @@
       box.textContent = ""; box.appendChild(v); box.classList.add("is-playing");
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
     });
+  }
+
+  function renumber() {
+    $$("main .kicker > span:first-child:not(:only-child)").forEach(function (n, i) { n.textContent = pad(i + 1); });
   }
 
   /* ---------- galería ---------- */

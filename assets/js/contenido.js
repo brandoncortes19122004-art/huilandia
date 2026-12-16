@@ -133,7 +133,17 @@ HUILANDIA.en = {
   "hero.kicker": "Gigante · Huila · Colombia",
   "hero.title": "You know the Giant's Hand.<span>Now discover it from the air.</span>",
   "hero.sub": "Tandem paragliding flights over the Huila valley, with a certified pilot, medical assistance coverage and photos and video of your flight.",
-  "hero.cta1": "Request a booking", "hero.cta2": "See flights & prices",
+  "hero.cta1": "Book my flight", "hero.cta2": "See flights & prices",
+  "hero.assure": "Requesting is free · We confirm on WhatsApp",
+  "why.title": "Why fly with Huilandia Parapente",
+  "why.1t": "Certified pilots", "why.1": "You fly tandem with a pilot who controls the glider from start to finish.",
+  "why.2t": "Medical assistance included", "why.2": "Colasistencia Vuelo coverage: up to COP 35,000,000 in medical assistance for accidents.",
+  "why.3t": "Your flight on video", "why.3": "GoPro or 360° camera photos and videos to relive and share it.",
+  "why.4t": "A unique view of Huila", "why.4": "The valley, the reservoirs and the Giant's Hand from the air.",
+  "band.title": "Your flight over Huila starts with a message.",
+  "band.sub": "From COP 265,000 per person. Flights depend on the wind: book ahead to secure your date.",
+  "band.wa": "Ask on WhatsApp", "cta.reservarVuelo": "Book my flight",
+  "assure.1": "No payment to send the request", "assure.2": "We confirm on WhatsApp or by phone", "assure.3": "Date subject to weather conditions",
   "hero.from": "From", "hero.pp": "COP per person",
   "hero.f1": "Certified pilots", "hero.f2": "Medical assistance coverage", "hero.f3": "Photos & video included",
   "exp.kicker": "The experience",
@@ -178,7 +188,7 @@ HUILANDIA.en = {
 /* ---------- Mensajes generados por el código ---------- */
 HUILANDIA.ui = {
   es: {
-    porPersona: "por persona", valorPaquete: "valor del paquete", verDetalles: "Ver detalles", reservar: "Reservar",
+    porPersona: "por persona", valorPaquete: "valor del paquete", verDetalles: "Ver detalles", reservar: "Reservar", pareja2: "En pareja (2 personas)",
     jornadas: { sin_preferencia: "Sin preferencia", manana: "Mañana", mediodia: "Mediodía", tarde: "Tarde" },
     pareja: "2 (pareja)", notaPP: "{n} × {p}", notaFijo: "Precio del paquete",
     enviarWa: "Enviar por WhatsApp", enviando: "Enviando…",
@@ -199,7 +209,7 @@ HUILANDIA.ui = {
     abrirMenu: "Abrir menú", cerrarMenu: "Cerrar menú", cerrar: "Cerrar", foto: "Foto"
   },
   en: {
-    porPersona: "per person", valorPaquete: "package price", verDetalles: "See details", reservar: "Book",
+    porPersona: "per person", valorPaquete: "package price", verDetalles: "See details", reservar: "Book", pareja2: "For two",
     jornadas: { sin_preferencia: "No preference", manana: "Morning", mediodia: "Midday", tarde: "Afternoon" },
     pareja: "2 (couple)", notaPP: "{n} × {p}", notaFijo: "Package price",
     enviarWa: "Send via WhatsApp", enviando: "Sending…",

@@ -127,6 +127,32 @@ section[id], #bookForm { scroll-margin-top: 96px; }
 .head-split { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 40px; }
 .head-split .lead { justify-self: end; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.btn-lg { min-height: 56px; padding: 0 30px; font-size: 1.02rem; }
+.hero-assure { margin-top: 16px; font-size: .88rem; color: rgba(255,255,255,.8); }
+.hero-assure::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); margin-right: 10px; vertical-align: middle; }
+
+/* ---------- Por qué Huilandia ---------- */
+.why { padding: 0 0 clamp(60px, 8vw, 100px); }
+.why-grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.why-grid li { padding: 28px 28px 8px 0; }
+.why-grid li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.why-n { display: block; font-family: var(--serif); font-style: italic; color: var(--orange); margin-bottom: 10px; }
+.why-grid strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.25; margin-bottom: 8px; }
+.why-grid p { color: var(--muted); font-size: .94rem; }
+
+/* ---------- Banda de llamado a la acción ---------- */
+.band { background: var(--teal); color: #fff; padding: clamp(48px, 6vw, 72px) 0; }
+.band-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.band-title { font-family: var(--serif); font-weight: 450; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 10px; max-width: 22ch; }
+.band p { color: rgba(255,255,255,.85); max-width: 56ch; }
+.band-cta { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
+
+/* ---------- Garantías del formulario ---------- */
+.assure { list-style: none; display: grid; gap: 6px; font-size: .88rem; color: var(--ink); }
+.assure li::before { content: ""; display: inline-block; width: 14px; height: 8px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg) translateY(-3px); margin-right: 12px; }
+.offer-pair { font-size: .8rem; color: var(--teal); font-weight: 600; }
+
 /* ---------- 2. Experiencia ---------- */
 .exp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
 .exp-text p + p { margin-top: 16px; }
@@ -322,6 +348,10 @@ body.menu-open .mbar, body.menu-open .fab, body.modal-open .fab { opacity: 0; vi
   .head-split .lead { justify-self: start; }
   .hero-foot-in ul { display: none; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .why-grid li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .band-in { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 700px) {
   body { font-size: 16px; }
@@ -341,6 +371,10 @@ body.menu-open .mbar, body.menu-open .fab, body.modal-open .fab { opacity: 0; vi
   .map, .map iframe { min-height: 320px; }
   .code { font-size: 2.2rem; }
   .foot-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-grid li, .why-grid li + li { padding: 22px 0 8px; border-left: 0; }
+  .why-grid li + li { border-top: 1px solid var(--line); }
+  .band-cta .btn { flex: 1 1 100%; }
   .glider { width: 120px; }
   .fab { bottom: 84px; right: 16px; width: 52px; height: 52px; }
   .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,250,247,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transition: transform .35s var(--ease); }

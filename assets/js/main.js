@@ -272,6 +272,8 @@
       m.appendChild(document.createElement("br")); m.appendChild(a);
     }
   }
+  /* Tras guardar la reserva, lleva al cliente al chat de WhatsApp con el mensaje listo */
+  function goWhatsApp(text) { setTimeout(function () { window.location.href = waLink(text); }, 1400); }
   function openWhatsApp(text) {
     var url = waLink(text), w = window.open(url, "_blank");
     if (w) { try { w.opener = null; } catch (e) {} } else { window.location.href = url; }
@@ -288,8 +290,8 @@
 
     if (CFG.sheetsUrl) { return sendToSheets(d, key); }  /* Google Sheets */
     if (!sb) {                                        /* sin base de datos: WhatsApp */
-      openWhatsApp(waMessage(d));
       showMsg("is-ok", t("okWa"));
+      window.location.href = waLink(waMessage(d));
       return;
     }
     sending = true;
@@ -298,8 +300,10 @@
       sending = false; btn.disabled = false; lbl.textContent = DATA.en && lang === "en" ? DATA.en["f.enviar"] : lbl.dataset.es;
       if (!res.error) {
         try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
-        showMsg("is-ok", t("ok"), waMessage(d));
+        var wm2 = waMessage(d);
+        showMsg("is-ok", t("ok"), wm2);
         F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+        goWhatsApp(wm2);
         return;
       }
       var err = res.error, msg = (err.message || "") + " " + (err.details || "");
@@ -325,17 +329,19 @@
         done();
         if (res && res.ok) {
           try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
-          showMsg("is-ok", t("ok"), waMessage(d));
+          var wm = waMessage(d);
+          showMsg("is-ok", t("ok"), wm);
           F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+          goWhatsApp(wm);
           return;
         }
         var e = (res && res.error) || "";
         if (e === "DUPLICADA") showMsg("is-info", t("dup"), waMessage(d));
         else if (e === "DEMASIADAS_SOLICITUDES") showMsg("is-error", t("spam"), waMessage(d));
         else if (/^FECHA/.test(e)) { setErr("fecha", true); showMsg("is-error", t("fecha")); }
-        else showMsg("is-error", t("error"), waMessage(d));
+        else { showMsg("is-error", t("error"), waMessage(d)); goWhatsApp(waMessage(d)); }
       })
-      .catch(function () { done(); showMsg("is-error", t("error"), waMessage(d)); });
+      .catch(function () { done(); showMsg("is-error", t("error"), waMessage(d)); goWhatsApp(waMessage(d)); });
   }
 
   function initForm() {

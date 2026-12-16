@@ -18,7 +18,7 @@ var PAQUETES = {
   vuelo:    { nombre: 'Vuelo en parapente', precio: 265000, porPersona: true,  max: 10 },
   aventura: { nombre: 'Paquete Aventura',   precio: 340000, porPersona: true,  max: 10 },
   cumple:   { nombre: 'Paquete Cumpleaños', precio: 340000, porPersona: true,  max: 10 },
-  pedida:   { nombre: 'Pedida de mano',     precio: 380000, porPersona: false, max: 2, fijo: 2 }
+  pedida:   { nombre: 'Pedida de mano',     precio: 380000, porPersona: true,  max: 10 }
 };
 var JORNADAS = { sin_preferencia: 'Sin preferencia', manana: 'Mañana', mediodia: 'Mediodía', tarde: 'Tarde' };
 

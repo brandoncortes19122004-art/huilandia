@@ -69,13 +69,13 @@ HUILANDIA.paquetes = [
     }
   },
   {
-    id: "pedida", precio: 380000, porPersona: false, max: 2, fijo: 2,
+    id: "pedida", precio: 380000, porPersona: true, max: 10,
     especial: {
       fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
       es: { badge: "Di que sí", cta: "Preparar la sorpresa", hook: "Hazle la pregunta frente a todo el valle del Huila: matrimonio o noviazgo, con letrero gigante, flores y todo grabado en 360°.",
-            destacados: ["Letrero gigante con tu pregunta", "Ramo de flores", "Fotos y video 360°", "Precio para la pareja"] },
+            destacados: ["Letrero gigante con tu pregunta", "Ramo de flores", "Fotos y video 360°", "Ingreso al mirador"] },
       en: { badge: "Say yes", cta: "Plan the surprise", hook: "Pop the question in front of the whole Huila valley: marriage or dating, with a giant sign, flowers and everything filmed in 360°.",
-            destacados: ["Giant sign with your question", "Bouquet of flowers", "360° photos and video", "Price for the couple"] }
+            destacados: ["Giant sign with your question", "Bouquet of flowers", "360° photos and video", "Viewpoint entrance"] }
     },
     fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
     es: {
@@ -116,7 +116,7 @@ HUILANDIA.faq = {
     { grupo: "Reservas, precios y ubicación", items: [
       ["¿Cómo reservo?", "<p>Llena el formulario de <a href=\"#reservar\">Reserva</a> con el paquete, la fecha y los pasajeros. Tu solicitud queda <strong>pendiente</strong> mientras verificamos disponibilidad y clima; luego te contactamos por WhatsApp o teléfono para confirmarla.</p>"],
       ["¿Enviar la solicitud tiene algún costo?", "<p>No. Enviar la solicitud no genera ningún cobro. Los medios de pago te los indicamos al confirmar tu vuelo.</p>"],
-      ["¿Cuánto cuesta?", "<ul><li>Vuelo en parapente: <strong>$265.000</strong> por persona.</li><li>Paquete Aventura: <strong>$340.000</strong> por persona.</li><li>Paquete Cumpleaños: <strong>$340.000</strong> por persona.</li><li>Pedida de mano: <strong>$380.000</strong>, valor del paquete.</li></ul><p>Precios en pesos colombianos (COP).</p>"],
+      ["¿Cuánto cuesta?", "<ul><li>Vuelo en parapente: <strong>$265.000</strong> por persona.</li><li>Paquete Aventura: <strong>$340.000</strong> por persona.</li><li>Paquete Cumpleaños: <strong>$340.000</strong> por persona.</li><li>Pedida de mano o de novia: <strong>$380.000</strong> por persona.</li></ul><p>Precios en pesos colombianos (COP).</p>"],
       ["¿Dónde queda el punto de vuelo?", "<p>En la montaña de la Mano del Gigante, municipio de Gigante, Huila. En Google Maps busca el código <strong>CG84+RG Gigante, Huila</strong>, o usa el botón <a href=\"#ubicacion\">Cómo llegar</a>.</p>"]
     ]}
   ],
@@ -139,7 +139,7 @@ HUILANDIA.faq = {
     { grupo: "Bookings, prices and location", items: [
       ["How do I book?", "<p>Fill in the <a href=\"#reservar\">Booking</a> form with your package, date and passengers. Your request stays <strong>pending</strong> while we check availability and weather; then we contact you on WhatsApp or by phone to confirm.</p>"],
       ["Does sending a request cost anything?", "<p>No. Sending a request is free of charge. We share payment methods when we confirm your flight.</p>"],
-      ["How much does it cost?", "<ul><li>Paragliding flight: <strong>COP 265,000</strong> per person.</li><li>Adventure Package: <strong>COP 340,000</strong> per person.</li><li>Birthday Package: <strong>COP 340,000</strong> per person.</li><li>Marriage proposal: <strong>COP 380,000</strong> package price.</li></ul>"],
+      ["How much does it cost?", "<ul><li>Paragliding flight: <strong>COP 265,000</strong> per person.</li><li>Adventure Package: <strong>COP 340,000</strong> per person.</li><li>Birthday Package: <strong>COP 340,000</strong> per person.</li><li>Proposal (marriage or dating): <strong>COP 380,000</strong> per person.</li></ul>"],
       ["Where is the take-off point?", "<p>On the Mano del Gigante mountain, Gigante, Huila, Colombia. Search Google Maps for <strong>CG84+RG Gigante, Huila</strong>, or use the <a href=\"#ubicacion\">Get directions</a> button.</p>"]
     ]}
   ]
@@ -191,7 +191,7 @@ HUILANDIA.en = {
   "f.paquete": "Package", "f.nombre": "Full name", "f.telefono": "Phone / WhatsApp", "f.email": "Email",
   "f.fecha": "Preferred date", "f.pasajeros": "Passengers", "f.jornada": "Preferred time", "f.obs": "Comments", "f.opt": "(optional)",
   "f.consent": "I authorize the processing of my data to manage my request, under the <a href=\"privacidad.html\" target=\"_blank\" rel=\"noopener\">data policy</a>.",
-  "f.total": "Estimated total", "f.enviar": "Send request",
+  "f.total": "Estimated total", "f.enviar": "Book and continue on WhatsApp",
   "e.nombre": "Please enter your full name.", "e.telefono": "Enter a valid number (7 to 15 digits).", "e.email": "Enter a valid email.",
   "e.fecha": "Choose a date from today up to one year ahead.", "e.consent": "You must accept to send the request.",
   "faq.kicker": "FAQ", "faq.title": "Everything you need to know before flying.",
@@ -216,9 +216,9 @@ HUILANDIA.ui = {
     jornadas: { sin_preferencia: "Sin preferencia", manana: "Mañana", mediodia: "Mediodía", tarde: "Tarde" },
     pareja: "2 (pareja)", notaPP: "{n} × {p}", notaFijo: "Precio del paquete",
     enviarWa: "Enviar por WhatsApp", enviando: "Enviando…",
-    ok: "¡Solicitud recibida! Quedó en estado PENDIENTE: verificaremos disponibilidad y clima y te contactaremos por WhatsApp o teléfono para confirmarla.",
+    ok: "¡Solicitud recibida! Te estamos llevando al chat de WhatsApp para terminar tu reserva. Quedó PENDIENTE hasta confirmar disponibilidad y clima.",
     okWa: "Se abrió WhatsApp con tu solicitud lista para enviar. Te confirmaremos disponibilidad y clima por ese medio.",
-    avisoWa: "Avisar también por WhatsApp",
+    avisoWa: "Abrir WhatsApp",
     dup: "Ya tenemos una solicitud tuya para ese paquete y esa fecha. Te contactaremos pronto.",
     spam: "Recibimos varias solicitudes seguidas desde este número. Espera unos minutos o escríbenos por WhatsApp.",
     fecha: "La fecha no es válida: elige un día desde hoy y hasta un año.",
@@ -237,7 +237,7 @@ HUILANDIA.ui = {
     jornadas: { sin_preferencia: "No preference", manana: "Morning", mediodia: "Midday", tarde: "Afternoon" },
     pareja: "2 (couple)", notaPP: "{n} × {p}", notaFijo: "Package price",
     enviarWa: "Send via WhatsApp", enviando: "Sending…",
-    ok: "Request received! It is now PENDING: we'll check availability and weather and contact you on WhatsApp or by phone to confirm.",
+    ok: "Request received! Taking you to our WhatsApp chat to finish your booking. It stays PENDING until we confirm availability and weather.",
     okWa: "WhatsApp opened with your request ready to send. We'll confirm availability and weather there.",
     avisoWa: "Also let us know on WhatsApp",
     dup: "We already have a request from you for that package and date. We'll contact you soon.",

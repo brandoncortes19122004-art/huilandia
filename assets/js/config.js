@@ -9,7 +9,7 @@ window.HUILANDIA_CONFIG = {
   /* GOOGLE SHEETS (gratis, recomendado): pega aquí la URL de tu Apps Script
      (termina en /exec). Los pasos están en google-sheets/PASOS.md.
      Cada reserva queda como una fila nueva con estado "Pendiente". */
-  sheetsUrl: "",
+  sheetsUrl: "https://script.google.com/macros/s/AKfycbwNavfStTUg3yqIX-ILf3YBBTd7NF1bTCZVeZMVEKeMXtPD5Tyflb4XFs9VLkImN_xIaw/exec",
 
   /* SUPABASE (opcional, alternativa con panel /admin): pega aquí los datos de tu proyecto.
      Supabase > Project Settings > API:

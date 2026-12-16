@@ -7,6 +7,9 @@
  */
 
 /* ---------- Ajustes ---------- */
+// ID de tu hoja de Google (está en su dirección: docs.google.com/spreadsheets/d/ESTE_ID/edit).
+// Déjalo vacío si pegaste este código desde la hoja (Extensiones > Apps Script).
+var ID_HOJA = '';
 var HOJA = 'Reservas';
 var AVISAR_POR_CORREO = true;   // true = te llega un correo por cada reserva nueva
 var ESTADOS = ['Pendiente', 'Aprobada', 'Rechazada', 'Cancelada'];
@@ -26,8 +29,8 @@ var COLUMNAS = ['Recibida', 'Estado', 'Fecha deseada', 'Paquete', 'Pasajeros', '
    1) EJECUTA ESTA FUNCIÓN UNA VEZ (botón ▶ Ejecutar) para preparar la hoja
    ===================================================================== */
 function prepararHoja() {
-  var libro = SpreadsheetApp.getActiveSpreadsheet();
-  var hoja = libro.getSheetByName(HOJA) || libro.insertSheet(HOJA);
+  var lb = libro();
+  var hoja = lb.getSheetByName(HOJA) || lb.insertSheet(HOJA);
   hoja.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS])
       .setFontWeight('bold').setBackground('#1B7B7B').setFontColor('#FFFFFF');
   hoja.setFrozenRows(1);
@@ -48,7 +51,7 @@ function prepararHoja() {
       .setBackground(colores[e][0]).setFontColor(colores[e][1]).setRanges([rango]).build();
   });
   hoja.setConditionalFormatRules(reglas);
-  SpreadsheetApp.getActiveSpreadsheet().toast('Hoja de reservas lista.', 'Huilandia', 5);
+  try { lb.toast('Hoja de reservas lista.', 'Huilandia', 5); } catch (e) {}
 }
 
 /* =====================================================================
@@ -65,8 +68,8 @@ function doPost(e) {
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
-      var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA);
-      if (!hoja) { prepararHoja(); hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA); }
+      var hoja = libro().getSheetByName(HOJA);
+      if (!hoja) { prepararHoja(); hoja = libro().getSheetByName(HOJA); }
       var filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, 8).getValues() : [];
 
       // Evita duplicados: mismo teléfono + misma fecha + mismo paquete, aún pendiente o aprobada
@@ -152,13 +155,14 @@ function avisar(r) {
       'Teléfono: ' + r.telefono + '  →  https://wa.me/' + r.telefono.replace(/\D/g, ''),
       'Correo: ' + r.email,
       'Observaciones: ' + (r.observaciones || '—'), '',
-      'Ábrela en tu hoja de reservas: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+      'Ábrela en tu hoja de reservas: ' + libro().getUrl()
     ].join('\n');
     MailApp.sendEmail(para, 'Nueva reserva: ' + r.paqueteNombre + ' · ' + r.fecha + ' · ' + r.nombre, cuerpo);
   } catch (err) { /* si el correo falla, la reserva igual queda guardada */ }
 }
 
 /* ---------- Utilidades ---------- */
+function libro() { return ID_HOJA ? SpreadsheetApp.openById(ID_HOJA) : SpreadsheetApp.getActiveSpreadsheet(); }
 function fechaTexto(v) {
   return v instanceof Date ? Utilities.formatDate(v, 'America/Bogota', 'yyyy-MM-dd') : String(v);
 }

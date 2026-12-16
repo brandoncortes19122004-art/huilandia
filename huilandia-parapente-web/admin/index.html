@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de reservas | Huilandia Parapente</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- Aviso de configuración -->
+<section class="center" id="noConfig" hidden>
+  <div class="card narrow">
+    <img src="../assets/img/logo-huilandia-240.webp" alt="Huilandia Parapente" class="logo">
+    <h1>Falta conectar la base de datos</h1>
+    <p class="muted">Pega la URL y la clave <em>anon public</em> de tu proyecto de Supabase en <code>assets/js/config.js</code>. Los pasos están en el archivo <code>LEEME.md</code>.</p>
+  </div>
+</section>
+
+<!-- Inicio de sesión -->
+<section class="center" id="login" hidden>
+  <form class="card narrow" id="loginForm" novalidate>
+    <img src="../assets/img/logo-huilandia-240.webp" alt="Huilandia Parapente" class="logo">
+    <h1>Panel de reservas</h1>
+    <p class="muted">Acceso solo para personal autorizado.</p>
+    <label for="lEmail">Correo</label>
+    <input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lPass">Contraseña</label>
+    <input id="lPass" type="password" autocomplete="current-password" required>
+    <button type="submit" class="btn primary" id="lBtn">Entrar</button>
+    <p class="msg" id="lMsg" role="alert"></p>
+  </form>
+</section>
+
+<!-- Panel -->
+<section id="app" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <div class="brand"><img src="../assets/img/logo-huilandia-240.webp" alt=""><span>Reservas</span></div>
+      <div class="who"><span id="whoEmail"></span><button type="button" class="btn ghost sm" id="logout">Salir</button></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="list-col">
+      <div class="stats" id="stats">
+        <button type="button" data-f="pendiente" class="stat"><b id="cPend">0</b><span>Pendientes</span></button>
+        <button type="button" data-f="aprobada" class="stat"><b id="cApr">0</b><span>Aprobadas</span></button>
+        <button type="button" data-f="rechazada" class="stat"><b id="cRech">0</b><span>Rechazadas</span></button>
+        <button type="button" data-f="cancelada" class="stat"><b id="cCanc">0</b><span>Canceladas</span></button>
+      </div>
+
+      <div class="filters">
+        <select id="fEstado" aria-label="Estado">
+          <option value="">Todos los estados</option>
+          <option value="pendiente" selected>Pendientes</option>
+          <option value="aprobada">Aprobadas</option>
+          <option value="rechazada">Rechazadas</option>
+          <option value="cancelada">Canceladas</option>
+        </select>
+        <label class="inline">Desde <input type="date" id="fDesde"></label>
+        <label class="inline">Hasta <input type="date" id="fHasta"></label>
+        <input type="search" id="fBuscar" placeholder="Buscar nombre, teléfono o correo" aria-label="Buscar">
+        <button type="button" class="btn ghost sm" id="reload">Actualizar</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Fecha deseada</th><th>Cliente</th><th>Paquete</th><th>Pax</th><th>Estado</th><th>Recibida</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>No hay solicitudes con estos filtros.</p>
+      </div>
+    </div>
+
+    <aside class="detail" id="detail" hidden>
+      <button type="button" class="close" id="closeDetail" aria-label="Cerrar detalle">×</button>
+      <p class="badge" id="dEstado"></p>
+      <h2 id="dNombre"></h2>
+      <dl class="kv">
+        <div><dt>Paquete</dt><dd id="dPaquete"></dd></div>
+        <div><dt>Fecha deseada</dt><dd id="dFecha"></dd></div>
+        <div><dt>Jornada</dt><dd id="dJornada"></dd></div>
+        <div><dt>Pasajeros</dt><dd id="dPax"></dd></div>
+        <div><dt>Total estimado</dt><dd id="dTotal"></dd></div>
+        <div><dt>Teléfono</dt><dd><a id="dTel"></a> · <a id="dWa" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+        <div><dt>Correo</dt><dd><a id="dEmail"></a></dd></div>
+        <div><dt>Idioma</dt><dd id="dIdioma"></dd></div>
+        <div><dt>Recibida</dt><dd id="dCreada"></dd></div>
+      </dl>
+      <p class="label">Observaciones del cliente</p>
+      <p class="obs" id="dObs"></p>
+
+      <label class="label" for="dNota">Nota interna (se guarda en el historial)</label>
+      <textarea id="dNota" maxlength="500" rows="3" placeholder="Ej.: clima confirmado, piloto asignado…"></textarea>
+      <div class="actions">
+        <button type="button" class="btn ok" data-estado="aprobada">Aprobar</button>
+        <button type="button" class="btn warn" data-estado="rechazada">Rechazar</button>
+        <button type="button" class="btn ghost" data-estado="cancelada">Cancelar reserva</button>
+        <button type="button" class="btn ghost" data-estado="pendiente">Volver a pendiente</button>
+      </div>
+      <p class="msg" id="dMsg" role="status"></p>
+
+      <p class="label">Historial</p>
+      <ol class="history" id="dHist"></ol>
+    </aside>
+  </main>
+</section>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/contenido.js"></script>
+<script src="../assets/vendor/supabase.min.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

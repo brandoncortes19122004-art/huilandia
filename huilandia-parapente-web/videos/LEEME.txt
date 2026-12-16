@@ -1,0 +1,18 @@
+VIDEO DEL VUELO
+===============
+Guarda aquí tu video con este nombre exacto:
+
+    vuelo-huilandia.mp4
+
+Recomendaciones para que cargue rápido en celulares:
+- Formato MP4 (H.264 + AAC), horizontal 16:9.
+- Resolución 1280x720 o 1920x1080.
+- Duración ideal: 30 a 90 segundos.
+- Peso recomendado: menos de 25 MB.
+  GitHub no acepta archivos de más de 100 MB.
+
+Para comprimirlo gratis puedes usar HandBrake (handbrake.fr):
+preset "Fast 1080p30" o "Fast 720p30", y marca "Web Optimized".
+
+Mientras este archivo no exista, la sección de video se oculta sola
+en la página (no se muestra un reproductor vacío).

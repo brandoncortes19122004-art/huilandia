@@ -1,0 +1,440 @@
+/* =====================================================================
+   HUILANDIA PARAPENTE · Lógica de la página
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var CFG = window.HUILANDIA_CONFIG || {};
+  var DATA = window.HUILANDIA || {};
+  var WA = CFG.whatsapp || "573232254130";
+  var lang = "es";
+  var sb = null;              // cliente de Supabase (solo si está configurado)
+  var sending = false;
+
+  /* ---------- utilidades ---------- */
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function t(k) { return DATA.ui[lang][k]; }
+  function money(n) { return "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function localISO(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function today() { return localISO(new Date()); }
+  function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return localISO(d); }
+  function prettyDate(iso) {
+    var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var s = d.toLocaleDateString(lang === "es" ? "es-CO" : "en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function pkg(id) { return DATA.paquetes.filter(function (p) { return p.id === id; })[0]; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- idioma ---------- */
+  function captureSpanish() {
+    $$("[data-i18n]").forEach(function (n) { n.dataset.es = n.textContent; });
+    $$("[data-i18n-html]").forEach(function (n) { n.dataset.es = n.innerHTML; });
+  }
+  function applyLang(l) {
+    lang = l === "en" ? "en" : "es";
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      n.textContent = lang === "en" && DATA.en[k] != null ? DATA.en[k] : n.dataset.es;
+    });
+    $$("[data-i18n-html]").forEach(function (n) {
+      var k = n.getAttribute("data-i18n-html");
+      n.innerHTML = lang === "en" && DATA.en[k] != null ? DATA.en[k] : n.dataset.es;
+    });
+    $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    $$(".js-wa").forEach(function (a) { a.href = waLink(t("waGeneral")); });
+    renderOffers(); renderFaq(); fillSelects(); updateTotal(); updateSendLabel();
+    if (currentPkg) fillModal(currentPkg, true);
+    try { localStorage.setItem("hp_lang", lang); } catch (e) {}
+  }
+
+  /* ---------- vuelos y precios ---------- */
+  function renderOffers() {
+    var box = $("#offers"); if (!box) return;
+    box.textContent = "";
+    DATA.paquetes.forEach(function (p, i) {
+      var L = p[lang];
+      var art = el("article", "offer" + (p.destacado ? " is-featured" : ""));
+      var media = el("button", "offer-media"); media.type = "button"; media.setAttribute("aria-label", t("verDetalles") + ": " + L.nombre);
+      var img = el("img"); img.src = p.fotos[0]; img.alt = L.nombre; img.loading = "lazy"; img.decoding = "async"; img.width = 600; img.height = 450;
+      media.appendChild(img); media.addEventListener("click", function () { openModal(p.id); });
+      var body = el("div", "offer-body");
+      body.appendChild(el("p", "offer-num", pad(i + 1) + " — " + L.tag));
+      body.appendChild(el("h3", "", L.nombre));
+      body.appendChild(el("p", "muted", L.corto));
+      var ul = el("ul", "offer-inc");
+      L.incluye.slice(0, 4).forEach(function (x) { ul.appendChild(el("li", "", x)); });
+      body.appendChild(ul);
+      var side = el("div", "offer-side");
+      var price = el("p", "offer-price");
+      price.appendChild(el("strong", "", money(p.precio)));
+      price.appendChild(el("span", "", "COP · " + (p.porPersona ? t("porPersona") : t("valorPaquete"))));
+      side.appendChild(price);
+      var b1 = el("button", "btn btn-line btn-sm"); b1.type = "button"; b1.textContent = t("verDetalles");
+      b1.addEventListener("click", function () { openModal(p.id); });
+      var b2 = el("button", "btn btn-primary btn-sm"); b2.type = "button"; b2.textContent = t("reservar");
+      b2.addEventListener("click", function () { choosePackage(p.id); });
+      side.appendChild(b1); side.appendChild(b2);
+      art.appendChild(media); art.appendChild(body); art.appendChild(side);
+      box.appendChild(art);
+    });
+  }
+
+  /* ---------- preguntas frecuentes ---------- */
+  function renderFaq() {
+    var box = $("#faqList"); if (!box) return;
+    box.textContent = "";
+    DATA.faq[lang].forEach(function (g) {
+      var group = el("div", "faq-group");
+      group.appendChild(el("h3", "faq-group-title", g.grupo));
+      g.items.forEach(function (q) {
+        var d = el("details");
+        var s = el("summary", "", q[0]);
+        var a = el("div", "faq-a"); a.innerHTML = q[1]; /* contenido fijo escrito en contenido.js */
+        d.appendChild(s); d.appendChild(a); group.appendChild(d);
+      });
+      box.appendChild(group);
+    });
+  }
+
+  /* ---------- modal de paquete ---------- */
+  var currentPkg = null, lastFocus = null;
+  function fillModal(p, keep) {
+    var L = p[lang];
+    $("#mTag").textContent = L.tag;
+    $("#mTitle").textContent = L.nombre;
+    $("#mDesc").textContent = L.desc;
+    $("#mPrice").textContent = money(p.precio) + " COP";
+    $("#mUnit").textContent = p.porPersona ? t("porPersona") : t("valorPaquete");
+    var inc = $("#mInc"); inc.textContent = "";
+    L.incluye.forEach(function (x) { inc.appendChild(el("li", "", x)); });
+    $("#mWa").href = waLink(t("waPkg") + L.nombre);
+    if (!keep) {
+      setMain(p.fotos[0], L.nombre);
+      var th = $("#mThumbs"); th.textContent = "";
+      p.fotos.forEach(function (src, i) {
+        var b = el("button"); b.type = "button"; b.setAttribute("aria-label", t("foto") + " " + (i + 1));
+        if (i === 0) b.className = "on";
+        var im = el("img"); im.src = src; im.alt = ""; b.appendChild(im);
+        b.addEventListener("click", function () {
+          $$("#mThumbs button").forEach(function (x) { x.className = ""; }); b.className = "on"; setMain(src, L.nombre);
+        });
+        th.appendChild(b);
+      });
+    }
+  }
+  function setMain(src, alt) { var im = $("#mImg"); im.src = src; im.alt = alt; }
+  function openModal(id) {
+    var p = pkg(id); if (!p) return;
+    lastFocus = document.activeElement; currentPkg = p;
+    fillModal(p, false);
+    var m = $("#modal"); m.hidden = false;
+    document.body.classList.add("no-scroll", "modal-open");
+    requestAnimationFrame(function () { m.classList.add("open"); $(".x", m).focus(); });
+  }
+  function closeModal() {
+    var m = $("#modal"); if (m.hidden) return;
+    m.classList.remove("open"); m.hidden = true; currentPkg = null;
+    document.body.classList.remove("no-scroll", "modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- formulario de reserva ---------- */
+  var F = {};
+  function fillSelects() {
+    var sel = $("#f-paquete"); if (!sel) return;
+    var v = sel.value || "vuelo";
+    sel.textContent = "";
+    DATA.paquetes.forEach(function (p) {
+      var o = el("option", "", p[lang].nombre + " — " + money(p.precio) + (p.porPersona ? " / " + t("porPersona") : ""));
+      o.value = p.id; sel.appendChild(o);
+    });
+    sel.value = v;
+    var jr = $("#f-jornada"), jv = jr.value || "sin_preferencia"; jr.textContent = "";
+    Object.keys(t("jornadas")).forEach(function (k) { var o = el("option", "", t("jornadas")[k]); o.value = k; jr.appendChild(o); });
+    jr.value = jv;
+  }
+  function pax() { var p = pkg(F.paquete.value); if (p && p.fijo) return p.fijo; var n = parseInt(F.pasajeros.value, 10); return isNaN(n) ? 1 : n; }
+  function updatePax() {
+    var p = pkg(F.paquete.value); if (!p) return;
+    if (p.fijo) { F.pasajeros.value = p.fijo; F.pasajeros.readOnly = true; $("#pMinus").disabled = true; $("#pPlus").disabled = true; }
+    else {
+      F.pasajeros.readOnly = false;
+      var n = Math.min(p.max, Math.max(1, pax())); F.pasajeros.value = n;
+      $("#pMinus").disabled = n <= 1; $("#pPlus").disabled = n >= p.max;
+    }
+    updateTotal();
+  }
+  function updateTotal() {
+    if (!F.paquete) return;
+    var p = pkg(F.paquete.value); if (!p) return;
+    var n = pax();
+    $("#total").textContent = money(p.porPersona ? p.precio * n : p.precio) + " COP";
+    $("#totalNote").textContent = p.fijo ? t("pareja") + " · " + t("notaFijo") : t("notaPP").replace("{n}", n).replace("{p}", money(p.precio));
+  }
+  function updateSendLabel() {
+    var lbl = $("#sendLabel"); if (!lbl) return;
+    if (!sb) lbl.textContent = t("enviarWa");
+  }
+  function choosePackage(id) {
+    closeModal();
+    F.paquete.value = id; updatePax();
+    var target = window.innerWidth <= 960 ? $("#bookForm") : $("#reservar");
+    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { F.nombre.focus({ preventScroll: true }); }, 700);
+  }
+  function setErr(id, bad) { var w = $("#w-" + id); if (w) w.classList.toggle("bad", bad); return !bad; }
+  function cleanPhone(v) { return v.replace(/[^0-9+]/g, ""); }
+  function validate() {
+    var ok = true;
+    var nombre = F.nombre.value.trim().replace(/\s+/g, " ");
+    ok = setErr("nombre", nombre.length < 3 || nombre.length > 80) && ok;
+    ok = setErr("telefono", !/^\+?[0-9]{7,15}$/.test(cleanPhone(F.telefono.value))) && ok;
+    ok = setErr("email", !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(F.email.value.trim()) || F.email.value.length > 120) && ok;
+    var f = F.fecha.value;
+    ok = setErr("fecha", !/^\d{4}-\d{2}-\d{2}$/.test(f) || f < today() || f > plusDays(365)) && ok;
+    var p = pkg(F.paquete.value), n = pax();
+    ok = setErr("pasajeros", !p || n < 1 || n > p.max) && ok;
+    ok = setErr("consent", !F.consent.checked) && ok;
+    return ok;
+  }
+  function payload() {
+    return {
+      paquete: F.paquete.value,
+      nombre: F.nombre.value.trim().replace(/\s+/g, " "),
+      telefono: cleanPhone(F.telefono.value),
+      email: F.email.value.trim().toLowerCase(),
+      fecha_deseada: F.fecha.value,
+      pasajeros: pax(),
+      jornada: F.jornada.value,
+      observaciones: F.obs.value.trim() || null,
+      idioma: lang
+    };
+  }
+  function waMessage(d) {
+    var p = pkg(d.paquete), L = p[lang];
+    var lines = [t("waHola"), "",
+      "• " + t("waPaquete") + ": " + L.nombre,
+      "• " + t("waFecha") + ": " + prettyDate(d.fecha_deseada),
+      "• " + t("waJornada") + ": " + t("jornadas")[d.jornada],
+      "• " + t("waPasajeros") + ": " + (p.fijo ? t("pareja") : d.pasajeros),
+      "• " + t("waNombre") + ": " + d.nombre,
+      "• " + t("waTel") + ": " + d.telefono,
+      "• " + t("waEmail") + ": " + d.email];
+    if (d.observaciones) lines.push("• " + t("waObs") + ": " + d.observaciones);
+    lines.push("• " + t("waTotal") + ": " + money(p.porPersona ? p.precio * d.pasajeros : p.precio) + " COP", "", t("waFin"));
+    return lines.join("\n");
+  }
+  function showMsg(kind, text, waText) {
+    var m = $("#formMsg"); m.className = "form-msg " + kind; m.textContent = text;
+    if (waText) {
+      var a = el("a", "btn btn-line btn-sm", t("avisoWa")); a.href = waLink(waText); a.target = "_blank"; a.rel = "noopener";
+      m.appendChild(document.createElement("br")); m.appendChild(a);
+    }
+  }
+  function openWhatsApp(text) {
+    var url = waLink(text), w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (e) {} } else { window.location.href = url; }
+  }
+  function submit(e) {
+    e.preventDefault();
+    if (sending) return;
+    if (F.web.value) return;                         /* trampa para robots */
+    if (!validate()) { showMsg("is-error", t("revisa")); var b = $(".field.bad input, .field.bad select"); if (b) b.focus(); return; }
+    var d = payload();
+    var key = [d.paquete, d.telefono, d.fecha_deseada].join("|");
+    var last = {}; try { last = JSON.parse(sessionStorage.getItem("hp_last") || "{}"); } catch (x) {}
+    if (last.key === key && Date.now() - last.at < 10 * 60 * 1000) { showMsg("is-info", t("dup"), waMessage(d)); return; }
+
+    if (!sb) {                                        /* sin base de datos: WhatsApp */
+      openWhatsApp(waMessage(d));
+      showMsg("is-ok", t("okWa"));
+      return;
+    }
+    sending = true;
+    var btn = $("#sendBtn"), lbl = $("#sendLabel"); btn.disabled = true; lbl.textContent = t("enviando");
+    sb.from("reservas").insert(d).then(function (res) {
+      sending = false; btn.disabled = false; lbl.textContent = DATA.en && lang === "en" ? DATA.en["f.enviar"] : lbl.dataset.es;
+      if (!res.error) {
+        try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
+        showMsg("is-ok", t("ok"), waMessage(d));
+        F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+        return;
+      }
+      var err = res.error, msg = (err.message || "") + " " + (err.details || "");
+      if (err.code === "23505") showMsg("is-info", t("dup"), waMessage(d));
+      else if (/DEMASIADAS_SOLICITUDES/.test(msg)) showMsg("is-error", t("spam"), waMessage(d));
+      else if (/FECHA_/.test(msg)) { setErr("fecha", true); showMsg("is-error", t("fecha")); }
+      else showMsg("is-error", t("error"), waMessage(d));
+    }).catch(function () {
+      sending = false; btn.disabled = false; lbl.textContent = lbl.dataset.es;
+      showMsg("is-error", t("error"), waMessage(d));
+    });
+  }
+  function initForm() {
+    F.form = $("#bookForm"); if (!F.form) return;
+    F.paquete = $("#f-paquete"); F.nombre = $("#f-nombre"); F.telefono = $("#f-telefono"); F.email = $("#f-email");
+    F.fecha = $("#f-fecha"); F.pasajeros = $("#f-pasajeros"); F.jornada = $("#f-jornada"); F.obs = $("#f-obs");
+    F.consent = $("#f-consent"); F.web = $("#f-web");
+    F.fecha.min = today(); F.fecha.max = plusDays(365);
+    fillSelects(); updatePax();
+    F.paquete.addEventListener("change", updatePax);
+    F.pasajeros.addEventListener("input", updatePax);
+    $("#pMinus").addEventListener("click", function () { F.pasajeros.value = pax() - 1; updatePax(); });
+    $("#pPlus").addEventListener("click", function () { F.pasajeros.value = pax() + 1; updatePax(); });
+    ["nombre", "telefono", "email", "fecha"].forEach(function (k) { F[k].addEventListener("input", function () { setErr(k, false); }); });
+    F.consent.addEventListener("change", function () { setErr("consent", false); });
+    F.form.addEventListener("submit", submit);
+  }
+
+  /* ---------- Supabase (opcional) ---------- */
+  function initSupabase() {
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) { updateSendLabel(); return; }
+    var s = document.createElement("script");
+    s.src = "assets/vendor/supabase.min.js";
+    s.onload = function () {
+      try {
+        sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: false } });
+        var lbl = $("#sendLabel"); lbl.textContent = lang === "en" ? DATA.en["f.enviar"] : lbl.dataset.es;
+      } catch (e) { sb = null; updateSendLabel(); }
+    };
+    s.onerror = function () { sb = null; updateSendLabel(); };
+    document.head.appendChild(s);
+  }
+
+  /* ---------- video ---------- */
+  function initVideo() {
+    var sec = $("#video"), src = CFG.video;
+    function hide() { if (sec) sec.remove(); $$(".js-video-link").forEach(function (a) { a.remove(); }); refreshTriggers(); }
+    if (!sec || !src) return hide();
+    fetch(src, { method: "HEAD" }).then(function (r) {
+      var type = r.headers.get("content-type") || "";
+      if (!r.ok || (type && type.indexOf("video") === -1 && type.indexOf("octet-stream") === -1)) hide();
+    }).catch(hide);
+    $("#playBtn").addEventListener("click", function () {
+      var box = $("#player");
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.preload = "metadata";
+      v.setAttribute("playsinline", ""); v.poster = $(".player-poster", box).currentSrc || $(".player-poster", box).src;
+      var so = document.createElement("source"); so.src = src; so.type = "video/mp4"; v.appendChild(so);
+      v.addEventListener("error", hide, true);
+      box.textContent = ""; box.appendChild(v); box.classList.add("is-playing");
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    });
+  }
+
+  /* ---------- galería ---------- */
+  function initGallery() {
+    var lb = $("#lightbox"), img = $("#lbImg");
+    $$("#gallery .g").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var im = $("img", b); img.src = b.dataset.full; img.alt = im.alt;
+        lb.hidden = false; document.body.classList.add("no-scroll"); $(".x", lb).focus();
+      });
+    });
+    function close() { lb.hidden = true; img.src = ""; document.body.classList.remove("no-scroll"); }
+    lb.addEventListener("click", function (e) { if (e.target !== img) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+  }
+
+  /* ---------- menú móvil, encabezado y extras ---------- */
+  function initChrome() {
+    var burger = $("#burger"), menu = $("#menu"), top = $("#top");
+    burger.addEventListener("click", function () {
+      var open = !document.body.classList.contains("menu-open");
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? t("cerrarMenu") : t("abrirMenu"));
+    });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false"); }); });
+    var onScroll = function () { top.classList.toggle("is-solid", window.scrollY > 40); };
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+    /* la barra móvil se oculta mientras el formulario está en pantalla */
+    var bar = $("#mbar"), form = $("#reservar");
+    if ("IntersectionObserver" in window && bar && form) {
+      new IntersectionObserver(function (en) { bar.classList.toggle("is-hidden", en[0].isIntersecting); document.body.classList.toggle("form-visible", en[0].isIntersecting); }, { threshold: 0.05 }).observe(form);
+    }
+    $("#copyCode").addEventListener("click", function () {
+      var b = this, txt = "CG84+RG Gigante, Huila", orig = b.textContent;
+      function ok() { b.textContent = t("copiado"); setTimeout(function () { b.textContent = orig; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+    });
+    $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { applyLang(b.dataset.lang); }); });
+    $$("[data-close]").forEach(function (b) { b.addEventListener("click", closeModal); });
+    $("#mBook").addEventListener("click", function () { if (currentPkg) choosePackage(currentPkg.id); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { closeModal(); document.body.classList.remove("menu-open"); }
+      if (e.key === "Tab" && !$("#modal").hidden) {
+        var f = $$("#modal button, #modal a[href]").filter(function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  /* ---------- animaciones (GSAP + ScrollTrigger) ---------- */
+  function refreshTriggers() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+  function initMotion() {
+    var glider = $("#glider");
+    if (!window.gsap || !window.ScrollTrigger) { if (glider) glider.remove(); return; }
+    var gsap = window.gsap; gsap.registerPlugin(window.ScrollTrigger);
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* Aparición suave de bloques */
+    if (!reduce) {
+      $$(".reveal").forEach(function (n) {
+        gsap.from(n, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: n, start: "top 90%", once: true } });
+      });
+      /* Portada cinematográfica: acercamiento lento de la foto al bajar */
+      gsap.to(".hero-media img", { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true } });
+    }
+
+    /* Parapente: fotografía real que atraviesa la página con el scroll */
+    if (!glider) return;
+    var mm = gsap.matchMedia();
+    mm.add({ mobile: "(max-width: 700px)", desktop: "(min-width: 701px)" }, function (ctx) {
+      var mobile = ctx.conditions.mobile;
+      var W = function () { return window.innerWidth; }, H = function () { return window.innerHeight; };
+      var gw = function () { return glider.offsetWidth || (mobile ? 120 : 200); };
+      var sway = reduce ? 0 : 1;
+
+      /* Vuelo 1: entra por arriba a la derecha y sale abajo a la izquierda (portada → experiencia) */
+      gsap.set(glider, { x: function () { return W() + 40; }, y: function () { return -H() * 0.35; }, rotation: -6 * sway, autoAlpha: 1 });
+      gsap.timeline({ scrollTrigger: { trigger: "#inicio", start: "top top", endTrigger: "#experiencia", end: "bottom top", scrub: 1.2, invalidateOnRefresh: true } })
+        .to(glider, { x: function () { return W() * (mobile ? 0.55 : 0.66); }, y: function () { return H() * 0.10; }, rotation: -3 * sway, ease: "none" })
+        .to(glider, { x: function () { return W() * (mobile ? 0.30 : 0.42); }, y: function () { return H() * 0.34; }, rotation: 4 * sway, ease: "none" })
+        .to(glider, { x: function () { return W() * (mobile ? 0.08 : 0.18); }, y: function () { return H() * 0.58; }, rotation: -2 * sway, ease: "none" })
+        .to(glider, { x: function () { return -gw() - 60; }, y: function () { return H() * 0.92; }, rotation: 5 * sway, ease: "none" });
+
+      /* Vuelo 2: cruza en diagonal de izquierda a derecha (galería → vuelos) */
+      gsap.timeline({ scrollTrigger: { trigger: "#galeria", start: "top 60%", endTrigger: "#vuelos", end: "center top", scrub: 1.2, invalidateOnRefresh: true } })
+        .fromTo(glider,
+          { x: function () { return -gw() - 60; }, y: function () { return -H() * 0.25; }, rotation: 6 * sway },
+          { x: function () { return W() * 0.25; }, y: function () { return H() * 0.12; }, rotation: 2 * sway, ease: "none", immediateRender: false })
+        .to(glider, { x: function () { return W() * 0.55; }, y: function () { return H() * 0.36; }, rotation: -4 * sway, ease: "none" })
+        .to(glider, { x: function () { return W() + 40; }, y: function () { return H() * 0.80; }, rotation: 3 * sway, ease: "none" });
+
+      return function () { gsap.set(glider, { clearProps: "all" }); };
+    });
+  }
+
+  /* ---------- arranque ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    captureSpanish();
+    initForm();
+    initChrome();
+    initGallery();
+    var saved = "es"; try { saved = localStorage.getItem("hp_lang") || "es"; } catch (e) {}
+    applyLang(saved);
+    initSupabase();
+    initVideo();
+    initMotion();
+  });
+})();

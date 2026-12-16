@@ -6,7 +6,12 @@ window.HUILANDIA_CONFIG = {
   /* Número de WhatsApp de la empresa, con código de país y sin "+" */
   whatsapp: "573232254130",
 
-  /* SUPABASE (gratis): pega aquí los datos de tu proyecto.
+  /* GOOGLE SHEETS (gratis, recomendado): pega aquí la URL de tu Apps Script
+     (termina en /exec). Los pasos están en google-sheets/PASOS.md.
+     Cada reserva queda como una fila nueva con estado "Pendiente". */
+  sheetsUrl: "",
+
+  /* SUPABASE (opcional, alternativa con panel /admin): pega aquí los datos de tu proyecto.
      Supabase > Project Settings > API:
        - Project URL                -> supabaseUrl
        - Project API keys "anon public" -> supabaseAnonKey

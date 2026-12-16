@@ -178,7 +178,7 @@
   }
   function updateSendLabel() {
     var lbl = $("#sendLabel"); if (!lbl) return;
-    if (!sb) lbl.textContent = t("enviarWa");
+    if (!sb && !CFG.sheetsUrl) lbl.textContent = t("enviarWa");
   }
   function choosePackage(id) {
     closeModal();
@@ -250,6 +250,7 @@
     var last = {}; try { last = JSON.parse(sessionStorage.getItem("hp_last") || "{}"); } catch (x) {}
     if (last.key === key && Date.now() - last.at < 10 * 60 * 1000) { showMsg("is-info", t("dup"), waMessage(d)); return; }
 
+    if (CFG.sheetsUrl) { return sendToSheets(d, key); }  /* Google Sheets */
     if (!sb) {                                        /* sin base de datos: WhatsApp */
       openWhatsApp(waMessage(d));
       showMsg("is-ok", t("okWa"));
@@ -275,6 +276,32 @@
       showMsg("is-error", t("error"), waMessage(d));
     });
   }
+  /* ---------- envío a Google Sheets ---------- */
+  function sendToSheets(d, key) {
+    sending = true;
+    var btn = $("#sendBtn"), lbl = $("#sendLabel"), orig = lbl.textContent;
+    btn.disabled = true; lbl.textContent = t("enviando");
+    var body = JSON.stringify(Object.assign({}, d, { website: F.web.value }));
+    function done() { sending = false; btn.disabled = false; lbl.textContent = orig; }
+    fetch(CFG.sheetsUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        done();
+        if (res && res.ok) {
+          try { sessionStorage.setItem("hp_last", JSON.stringify({ key: key, at: Date.now() })); } catch (x) {}
+          showMsg("is-ok", t("ok"), waMessage(d));
+          F.form.reset(); fillSelects(); F.paquete.value = d.paquete; updatePax();
+          return;
+        }
+        var e = (res && res.error) || "";
+        if (e === "DUPLICADA") showMsg("is-info", t("dup"), waMessage(d));
+        else if (e === "DEMASIADAS_SOLICITUDES") showMsg("is-error", t("spam"), waMessage(d));
+        else if (/^FECHA/.test(e)) { setErr("fecha", true); showMsg("is-error", t("fecha")); }
+        else showMsg("is-error", t("error"), waMessage(d));
+      })
+      .catch(function () { done(); showMsg("is-error", t("error"), waMessage(d)); });
+  }
+
   function initForm() {
     F.form = $("#bookForm"); if (!F.form) return;
     F.paquete = $("#f-paquete"); F.nombre = $("#f-nombre"); F.telefono = $("#f-telefono"); F.email = $("#f-email");

@@ -36,7 +36,13 @@ Todo funciona con herramientas gratuitas: HTML, CSS y JavaScript, GSAP + ScrollT
 
 ---
 
-## 3. Conectar la base de datos (Supabase, gratis)
+## 3A. Reservas en Google Sheets (recomendado, gratis)
+
+Es la forma más sencilla: cada reserva llega como una fila nueva a una hoja de Google, que también puedes descargar en Excel. Sigue `google-sheets/PASOS.md` y pega la URL resultante en `assets/js/config.js`, en el campo `sheetsUrl`.
+
+Si configuras Google Sheets, no necesitas Supabase ni el panel `/admin`: la hoja hace de panel.
+
+## 3B. Conectar la base de datos (Supabase, gratis) (alternativa)
 
 1. Crea una cuenta en **supabase.com** y un proyecto nuevo (plan *Free*). Región sugerida: *South America (São Paulo)* o *East US*.
 2. En el proyecto, ve a **SQL Editor → New query**, pega todo el contenido de `supabase/schema.sql` y presiona **Run**.

@@ -260,7 +260,7 @@
   $("#stPrev").addEventListener("click", function () { stopAuto(); step(-1); });
   $("#stNext").addEventListener("click", function () { stopAuto(); step(1); });
   document.addEventListener("keydown", function (e) {
-    if (!onStage || e.target.closest && e.target.closest("input,textarea,select,[contenteditable]") || document.body.classList.contains("modal-open")) return;
+    if (!onStage || e.target.closest && e.target.closest("input,textarea,select,[contenteditable]") || document.body.classList.contains("modal-open") || document.body.classList.contains("booking-open")) return;
     if (e.key === "ArrowRight") { stopAuto(); step(1); }
     else if (e.key === "ArrowLeft") { stopAuto(); step(-1); }
     else if ((e.key === "b" || e.key === "B") && !e.metaKey && !e.ctrlKey) { stopAuto(); addToBooking(); }
@@ -282,7 +282,7 @@
     if (!qTimer) qTimer = setTimeout(function () { qTimer = null; if (qDir) { lastStep = performance.now(); step(qDir); qDir = 0; } }, 1200 - (now - lastStep));
   }
   window.addEventListener("wheel", function (e) {
-    if (!desk.matches || window.scrollY > 4 || document.body.classList.contains("modal-open")) return;
+    if (!desk.matches || window.scrollY > 4 || document.body.classList.contains("modal-open") || document.body.classList.contains("booking-open")) return;
     var k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
     var dy = e.deltaY * k, dx = e.deltaX * k, v = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
     if (!v) return;

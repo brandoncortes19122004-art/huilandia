@@ -147,13 +147,13 @@
         <span class="hexb st-cube"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg>
           <svg class="ico" viewBox="0 0 24 24" style="width:52%;height:52%"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span>
         <span class="st-bar"><span class="st-fill" id="stFill"></span><span class="tx"><span id="stCount">0</span>&nbsp;<span id="stCountLbl">personas</span><b id="stTotal">$0</b></span></span>
-        <a href="#reservar" class="st-go" id="stGo"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span data-i18n="st.ir">Ir a reservar</span></a>
+        <a href="#reservar" class="st-go js-book" id="stGo"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span data-i18n="st.ir">Ir a reservar</span></a>
       </div>
 
       <div class="st-acts">
-        <button type="button" class="st-act bl px" data-d="6" style="--x:56;--y:858" id="stX"><span class="st-key">X</span><span data-i18n="st.detalles">Ver detalles</span></button>
-        <button type="button" class="st-act bc px" data-d="6" style="--x:950;--y:858" id="stY"><span class="st-key">Y</span><span data-i18n="st.wa">WhatsApp</span></button>
-        <button type="button" class="st-act st-act-b br px" data-d="6" style="--x:1388;--y:858" id="stB"><span class="st-key">B<span class="st-badge" id="stBadge">0</span></span><span data-i18n="st.agregar">Agregar persona</span><span class="price" id="stBPrice">$265.000</span></button>
+        <button type="button" class="st-act bl px" data-d="6" style="--x:56;--y:858" id="stX"><span class="st-key"><svg viewBox="0 0 24 24" class="kico"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span data-i18n="st.detalles">Ver detalles</span></button>
+        <button type="button" class="st-act bc px" data-d="6" style="--x:950;--y:858" id="stY"><span class="st-key"><svg aria-hidden="true" class="kwa"><use href="#i-wa"/></svg></span><span data-i18n="st.wa">WhatsApp</span></button>
+        <button type="button" class="st-act st-act-b br px" data-d="6" style="--x:1388;--y:858" id="stB"><span class="st-key"><svg viewBox="0 0 24 24" class="kico"><path d="M12 5v14M5 12h14"/></svg><span class="st-badge" id="stBadge">0</span></span><span data-i18n="st.agregar">Agregar persona</span><span class="price" id="stBPrice">$265.000</span></button>
       </div>
       <p class="st-toast" id="stToast" role="status" aria-live="polite"></p>
     </div>
@@ -272,63 +272,11 @@
         <p class="note" data-i18n="res.note">Tu solicitud queda pendiente hasta que confirmemos disponibilidad y clima. Enviarla no genera ningún cobro.</p>
       </div>
 
-      <form class="form" id="bookForm" novalidate>
-        <p class="form-step" data-i18n="f.paso1">1 · Tus datos</p>
-        <div class="row2">
-          <div class="field" id="w-nombre">
-            <label for="f-nombre" data-i18n="f.nombre">Tu nombre (quien reserva)</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
-            <p class="err" data-i18n="e.nombre">Escribe tu nombre completo.</p>
-          </div>
-          <div class="field" id="w-telefono">
-            <label for="f-telefono" data-i18n="f.telefono">Teléfono / WhatsApp</label>
-            <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+57 300 000 0000" required>
-            <p class="err" data-i18n="e.telefono">Escribe un número válido (7 a 15 dígitos).</p>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field" id="w-email">
-            <label for="f-email" data-i18n="f.email">Correo electrónico</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-            <p class="err" data-i18n="e.email">Escribe un correo válido.</p>
-          </div>
-          <div class="field" id="w-fecha">
-            <label for="f-fecha" data-i18n="f.fecha">Fecha deseada</label>
-            <input id="f-fecha" name="fecha" type="date" required>
-            <p class="err" data-i18n="e.fecha">Elige una fecha desde hoy y hasta un año.</p>
-          </div>
-        </div>
-
-        <fieldset class="people field" id="w-personas">
-          <legend class="form-step" data-i18n="f.paso2">2 · ¿Quiénes vuelan?</legend>
-          <p class="people-hint" data-i18n="f.personasHint">Registra a cada persona y elige su plan. Pueden mezclar planes: por ejemplo, la pedida para la pareja y vuelos para los acompañantes.</p>
-          <ol class="people-list" id="peopleList"></ol>
-          <button type="button" class="people-add" id="addPerson"><span aria-hidden="true">+</span> <span data-i18n="f.agregar">Agregar persona</span></button>
-          <p class="err" data-i18n="e.personas">Escribe el nombre de cada persona (mínimo 2 letras).</p>
-        </fieldset>
-
-        <div class="field">
-          <label for="f-obs"><span data-i18n="f.obs">Observaciones</span> <span class="opt" data-i18n="f.opt">(opcional)</span></label>
-          <textarea id="f-obs" name="observaciones" maxlength="500" rows="3"></textarea>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="field check" id="w-consent">
-          <label><input type="checkbox" id="f-consent" required> <span data-i18n-html="f.consent">Autorizo el tratamiento de mis datos para gestionar mi solicitud, según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
-          <p class="err" data-i18n="e.consent">Debes aceptar para enviar la solicitud.</p>
-        </div>
-        <div class="total">
-          <ul class="total-lines" id="totalLines"></ul>
-          <div class="total-row"><span data-i18n="f.total">Total estimado</span><strong id="total">$265.000</strong></div>
-          <small id="totalNote"></small>
-        </div>
-        <ul class="assure">
-          <li data-i18n="assure.1">Sin pago al enviar la solicitud</li>
-          <li data-i18n="assure.2">Te confirmamos por WhatsApp o teléfono</li>
-          <li data-i18n="assure.3">Fecha sujeta a las condiciones del clima</li>
-        </ul>
-        <button type="submit" class="btn btn-primary btn-block btn-lg" id="sendBtn"><span id="sendLabel" data-i18n="f.enviar">Reservar y seguir por WhatsApp</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="res-open reveal">
+        <p class="res-open-t" data-i18n="res.abrirT">¿Listo para volar?</p>
+        <p class="res-open-d" data-i18n="res.abrirD">Abre el formulario, registra a cada persona con su plan y terminamos por WhatsApp.</p>
+        <button type="button" class="btn btn-primary btn-lg js-book"><span data-i18n="cta.reservarVuelo">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -422,6 +370,86 @@
 </footer>
 
 <!-- Elementos flotantes -->
+
+<!-- ============ PANEL DE RESERVA ============ -->
+<div class="bk" id="booking" hidden>
+  <div class="bk-back" data-bk-close></div>
+  <aside class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <div class="bk-head">
+      <div>
+        <p class="bk-kick" data-i18n="res.kicker">Reserva</p>
+        <h2 id="bk-title" class="bk-title" data-i18n="bk.title">Tu vuelo en la Mano del Gigante</h2>
+      </div>
+      <button type="button" class="bk-x" data-bk-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="bk-body">
+      <form class="form" id="bookForm" novalidate>
+        <p class="form-step" data-i18n="f.paso1">1 · Tus datos</p>
+        <div class="row2">
+          <div class="field" id="w-nombre">
+            <label for="f-nombre" data-i18n="f.nombre">Tu nombre (quien reserva)</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+            <p class="err" data-i18n="e.nombre">Escribe tu nombre completo.</p>
+          </div>
+          <div class="field" id="w-telefono">
+            <label for="f-telefono" data-i18n="f.telefono">Teléfono / WhatsApp</label>
+            <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+57 300 000 0000" required>
+            <p class="err" data-i18n="e.telefono">Escribe un número válido (7 a 15 dígitos).</p>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field" id="w-email">
+            <label for="f-email" data-i18n="f.email">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+            <p class="err" data-i18n="e.email">Escribe un correo válido.</p>
+          </div>
+          <div class="field" id="w-fecha">
+            <label for="f-fecha" data-i18n="f.fecha">Fecha deseada</label>
+            <input id="f-fecha" name="fecha" type="date" required>
+            <p class="err" data-i18n="e.fecha">Elige una fecha desde hoy y hasta un año.</p>
+          </div>
+        </div>
+
+        <fieldset class="people field" id="w-personas">
+          <legend class="form-step" data-i18n="f.paso2">2 · ¿Quiénes vuelan?</legend>
+          <p class="people-hint" data-i18n="f.personasHint">Registra a cada persona y elige su plan. Pueden mezclar planes: por ejemplo, la pedida para la pareja y vuelos para los acompañantes.</p>
+          <ol class="people-list" id="peopleList"></ol>
+          <button type="button" class="people-add" id="addPerson"><span aria-hidden="true">+</span> <span data-i18n="f.agregar">Agregar persona</span></button>
+          <p class="err" data-i18n="e.personas">Escribe el nombre de cada persona (mínimo 2 letras).</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-obs"><span data-i18n="f.obs">Observaciones</span> <span class="opt" data-i18n="f.opt">(opcional)</span></label>
+          <textarea id="f-obs" name="observaciones" maxlength="500" rows="3"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field check" id="w-consent">
+          <label><input type="checkbox" id="f-consent" required> <span data-i18n-html="f.consent">Autorizo el tratamiento de mis datos para gestionar mi solicitud, según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+          <p class="err" data-i18n="e.consent">Debes aceptar para enviar la solicitud.</p>
+        </div>
+        <div class="total">
+          <ul class="total-lines" id="totalLines"></ul>
+          <div class="total-row"><span data-i18n="f.total">Total estimado</span><strong id="total">$265.000</strong></div>
+          <small id="totalNote"></small>
+        </div>
+        <ul class="assure">
+          <li data-i18n="assure.1">Sin pago al enviar la solicitud</li>
+          <li data-i18n="assure.2">Te confirmamos por WhatsApp o teléfono</li>
+          <li data-i18n="assure.3">Fecha sujeta a las condiciones del clima</li>
+        </ul>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="sendBtn"><span id="sendLabel" data-i18n="f.enviar">Reservar y seguir por WhatsApp</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="bk-done" id="bkDone" hidden>
+      <svg class="bk-check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg>
+      <p class="bk-done-t" data-i18n="bk.doneT">¡Solicitud recibida!</p>
+      <p class="bk-done-d" data-i18n="bk.doneD">Te llevamos a WhatsApp para terminar tu reserva…</p>
+    </div>
+  </aside>
+  <img class="bk-glider" id="bkGlider" src="assets/img/parapente-3-640.webp" alt="" aria-hidden="true">
+</div>
+
 <a class="fab js-wa" href="https://wa.me/573232254130" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 <div class="mbar" id="mbar">
   <div><small data-i18n="hero.from">Desde</small><strong>$265.000</strong></div>

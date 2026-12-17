@@ -287,9 +287,53 @@
       if (id === "pedida") addPerson("pedida", "", true);
     }
     updateTotal();
-    var target = window.innerWidth <= 960 ? $("#bookForm") : $("#reservar");
-    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    setTimeout(function () { (F.nombre.value ? $(".p-name", rows()[rows().length - 1]) : F.nombre).focus({ preventScroll: true }); }, 700);
+    openBooking();
+  }
+
+  /* ---------- panel de reserva (se abre deslizándose, con el parapente volando) ---------- */
+  var bkLast = null;
+  function openBooking() {
+    var bk = $("#booking"); if (!bk || !bk.hidden) return;
+    bkLast = document.activeElement;
+    closeModal();
+    document.body.classList.remove("menu-open");
+    $("#bkDone").hidden = true; $(".bk-body", bk).hidden = false;
+    bk.hidden = false; document.body.classList.add("booking-open");
+    $(".bk-x", bk).setAttribute("aria-label", lang === "en" ? "Close" : "Cerrar");
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, panel = $(".bk-panel", bk), back = $(".bk-back", bk), gl = $("#bkGlider");
+    var focusFirst = function () { (F.nombre.value ? $(".p-name", rows()[rows().length - 1]) : F.nombre).focus({ preventScroll: true }); };
+    if (reduce || !panel.animate) { gl.style.display = "none"; focusFirst(); return; }
+    back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+    panel.animate([{ transform: "translateX(104%)" }, { transform: "translateX(-1.5%)", offset: .78 }, { transform: "translateX(0)" }],
+      { duration: 760, delay: 260, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    $$(".bk-head, .form > *", panel).slice(0, 8).forEach(function (el, k) {
+      el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 640 + k * 55, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    });
+    // el parapente cruza la pantalla y "entrega" el panel
+    var W = window.innerWidth, H = window.innerHeight, gw = Math.min(220, W * 0.38);
+    gl.style.display = "block"; gl.style.width = gw + "px";
+    var a = gl.animate([
+      { transform: "translate(" + (-gw) + "px," + (H * 0.55) + "px) rotate(-14deg) scale(.7)", opacity: 0 },
+      { transform: "translate(" + (W * 0.28) + "px," + (H * 0.22) + "px) rotate(-6deg) scale(.95)", opacity: 1, offset: .35 },
+      { transform: "translate(" + (W * 0.62) + "px," + (H * 0.06) + "px) rotate(4deg) scale(.9)", opacity: 1, offset: .7 },
+      { transform: "translate(" + (W + 40) + "px," + (-H * 0.1) + "px) rotate(10deg) scale(.6)", opacity: 0 }
+    ], { duration: 1500, easing: "cubic-bezier(.45,0,.35,1)" });
+    a.finished.then(function () { gl.style.display = "none"; }, function () { gl.style.display = "none"; });
+    setTimeout(focusFirst, 800);
+  }
+  function closeBooking() {
+    var bk = $("#booking"); if (!bk || bk.hidden) return;
+    var panel = $(".bk-panel", bk), done = function () { bk.hidden = true; document.body.classList.remove("booking-open"); if (bkLast && bkLast.focus) bkLast.focus({ preventScroll: true }); };
+    if (!panel.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
+    $(".bk-back", bk).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" });
+    panel.animate([{ transform: "none" }, { transform: "translateX(104%)" }], { duration: 420, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" })
+      .finished.then(function () { panel.getAnimations().forEach(function (x) { x.cancel(); }); $(".bk-back", bk).getAnimations().forEach(function (x) { x.cancel(); }); done(); });
+  }
+  /* animación de éxito antes de pasar a WhatsApp */
+  function celebrate() {
+    var bk = $("#booking"); if (!bk || bk.hidden) return;
+    $(".bk-body", bk).hidden = true; var d = $("#bkDone"); d.hidden = false;
+    if (d.animate) d.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
   }
   function setErr(id, bad) { var w = $("#w-" + id); if (w) w.classList.toggle("bad", bad); return !bad; }
   function cleanPhone(v) { return v.replace(/[^0-9+]/g, ""); }
@@ -377,7 +421,7 @@
         var wm2 = waMessage(d);
         showMsg("is-ok", t("ok"), wm2);
         F.form.reset(); resetPeople(d.paquete);
-        goWhatsApp(wm2);
+        celebrate(); goWhatsApp(wm2);
         return;
       }
       var err = res.error, msg = (err.message || "") + " " + (err.details || "");
@@ -412,7 +456,7 @@
           var wm = waMessage(d);
           showMsg("is-ok", t("ok"), wm);
           F.form.reset(); resetPeople(d.paquete);
-          goWhatsApp(wm);
+          celebrate(); goWhatsApp(wm);
           return;
         }
         var e = (res && res.error) || "";
@@ -528,6 +572,23 @@
       }
     });
     $("#year").textContent = new Date().getFullYear();
+    /* todo enlace o botón de "Reservar" abre el panel */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href="#reservar"], .js-book');
+      if (!a) return;
+      e.preventDefault(); document.body.classList.remove("menu-open"); openBooking();
+    });
+    $$("[data-bk-close]").forEach(function (b) { b.addEventListener("click", closeBooking); });
+    document.addEventListener("keydown", function (e) {
+      var bk = $("#booking"); if (!bk || bk.hidden) return;
+      if (e.key === "Escape") closeBooking();
+      if (e.key === "Tab") {
+        var f = $$("button, a[href], input, select, textarea", $(".bk-panel", bk)).filter(function (x) { return x.offsetParent !== null && !x.disabled; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
   }
 
   /* ---------- animaciones (GSAP + ScrollTrigger) ---------- */
@@ -590,7 +651,7 @@
   window.HuiApp = {
     t: function (k) { return t(k); }, lang: function () { return lang; }, money: function (n) { return money(n); },
     pkg: function (id) { return pkg(id); }, openModal: function (id) { openModal(id); }, addPlan: addPlan,
-    waLink: function (txt) { return waLink(txt); }
+    waLink: function (txt) { return waLink(txt); }, openBooking: function () { openBooking(); }
   };
 
   /* ---------- arranque ---------- */

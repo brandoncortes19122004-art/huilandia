@@ -482,3 +482,38 @@ main .wrap, .hero-in, .hero-foot, .contact-in { position: relative; z-index: 2; 
   .person .p-rm { grid-row: 1; grid-column: 3; }
 }
 .total .total-lines span { font-size: .92rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+/* =====================================================================
+   PANEL DE RESERVA (entra deslizándose desde la derecha)
+   ===================================================================== */
+.res-open { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(28px, 4vw, 48px); display: grid; gap: 14px; justify-items: start; align-self: center;
+  box-shadow: 0 24px 50px -30px rgba(15,76,76,.35); }
+.res-open-t { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; }
+.res-open-d { color: var(--muted); max-width: 42ch; }
+.bk { position: fixed; inset: 0; z-index: 90; }
+.bk[hidden] { display: none; }
+.bk-back { position: absolute; inset: 0; background: rgba(8, 28, 30, .55); backdrop-filter: blur(3px); }
+.bk-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(620px, 100%); background: var(--paper); display: flex; flex-direction: column;
+  box-shadow: -30px 0 60px -20px rgba(0,0,0,.35); border-radius: 18px 0 0 18px; overflow: hidden; }
+.bk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 3vw, 32px) 16px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(120deg, #0F4C4C, #1B7B7B); color: #fff; }
+.bk-kick { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--yellow, #F7C948); }
+.bk-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.15; margin-top: 4px; }
+.bk-x { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.14); transition: background-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.bk-x:hover { background: rgba(255,255,255,.26); transform: rotate(90deg); }
+.bk-x svg { width: 22px; height: 22px; }
+.bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: clamp(16px, 2.5vw, 24px); }
+.bk-body .form { border: 0; box-shadow: none; padding: 4px; background: transparent; }
+.bk-done { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 10px; padding: 40px; }
+.bk-done[hidden] { display: none; }
+.bk-check { width: 96px; height: 96px; fill: none; stroke: var(--teal); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.bk-check circle { stroke-dasharray: 214; stroke-dashoffset: 214; animation: bk-draw .7s cubic-bezier(.22,1,.36,1) forwards; }
+.bk-check path { stroke: var(--orange); stroke-dasharray: 60; stroke-dashoffset: 60; animation: bk-draw .5s .55s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes bk-draw { to { stroke-dashoffset: 0; } }
+.bk-done-t { font-family: var(--serif); font-size: 1.9rem; }
+.bk-done-d { color: var(--muted); }
+.bk-glider { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; display: none; filter: drop-shadow(0 18px 20px rgba(0,0,0,.25)); }
+body.booking-open { overflow: hidden; }
+body.booking-open .fab, body.booking-open .mbar { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) { .bk-panel { width: 100%; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .bk-check circle, .bk-check path { animation: none; stroke-dashoffset: 0; } }

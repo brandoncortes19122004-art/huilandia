@@ -164,6 +164,8 @@ HUILANDIA.en = {
   "band.title": "Your flight over Huila starts with a message.",
   "band.sub": "From COP 265,000 per person. Flights depend on the wind: book ahead to secure your date.",
   "st.planes": "Plans",
+  "st.reservar": "Book this plan",
+  "st.waLargo": "Ask on WhatsApp",
   "res.abrirT": "Ready to fly?",
   "res.abrirD": "Open the form, add each person with their plan and we finish on WhatsApp.",
   "bk.title": "Your flight at the Mano del Gigante",

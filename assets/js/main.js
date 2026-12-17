@@ -651,7 +651,7 @@
   window.HuiApp = {
     t: function (k) { return t(k); }, lang: function () { return lang; }, money: function (n) { return money(n); },
     pkg: function (id) { return pkg(id); }, openModal: function (id) { openModal(id); }, addPlan: addPlan,
-    waLink: function (txt) { return waLink(txt); }, openBooking: function () { openBooking(); }
+    waLink: function (txt) { return waLink(txt); }, openBooking: function () { openBooking(); }, choosePlan: function (id) { choosePackage(id); }
   };
 
   /* ---------- arranque ---------- */

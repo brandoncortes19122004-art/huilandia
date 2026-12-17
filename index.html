@@ -27,7 +27,7 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/parapente-3-640.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/vuelo-valle-1000.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sg-var.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/oswald-latin-600-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
@@ -94,66 +94,58 @@
 
 <main id="contenido">
 
-  <!-- ============ 1. PORTADA · SELECTOR DE PLANES ============ -->
+  <!-- ============ 1. PORTADA · PLANES ============ -->
   <section class="stage-sec" id="inicio" aria-labelledby="hero-title">
-    <div class="stage pre" id="stage">
+    <div class="stage" id="stage">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs><symbol id="hexS" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z"/></symbol></defs>
       </svg>
+      <div class="st-wrap">
+        <div class="st-tabs" id="stTabs" role="tablist" aria-label="Planes"></div>
 
-      <div class="st-intro tl px" data-d="8" style="--x:56;--y:118">
-        <p class="st-kick" data-i18n="hero.kicker">Gigante · Huila · Colombia</p>
-        <h1 id="hero-title" class="st-h1" data-i18n-html="hero.title">Ya conoces la Mano del Gigante.<span>Ahora descúbrela desde el aire.</span></h1>
-        <div class="st-price">
-          <span class="m"><strong id="stPrice">$265.000</strong></span>
-          <span class="st-per" id="stPer">COP por persona</span>
-          <em class="st-pill m"><span id="stTag">El más elegido</span></em>
-        </div>
-      </div>
+        <div class="st-main">
+          <div class="st-info">
+            <p class="st-kick" data-i18n="hero.kicker">Gigante · Huila · Colombia</p>
+            <h1 id="hero-title" class="st-h1" data-i18n-html="hero.title">Ya conoces la Mano del Gigante.<span>Ahora descúbrela desde el aire.</span></h1>
 
-      <div class="st-prod tr px" data-d="8" style="--x:1388;--y:118">
-        <div class="st-word" data-i18n="st.planes">Planes</div>
-        <div class="st-list">
-          <div class="st-head">
-            <span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><span class="m"><b id="stNum">01</b></span></span>
-            <div>
-              <div class="m"><span class="st-name" id="stName">Vuelo en parapente</span></div><br>
-              <div class="m"><span class="st-sub" id="stSub">Parapente · El más elegido</span></div>
+            <div class="st-plan" id="stPlan" role="tabpanel">
+              <div class="st-name-row">
+                <span class="hexb st-num"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><b id="stNum">01</b></span>
+                <div>
+                  <h2 class="st-name" id="stName">Vuelo en parapente</h2>
+                  <span class="st-pill" id="stTag">El más elegido</span>
+                </div>
+              </div>
+              <p class="st-price"><strong id="stPrice">$265.000</strong> <span id="stPer">COP por persona</span></p>
+              <p class="st-desc" id="stDesc"></p>
+              <ul class="st-feats">
+                <li><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI0"></svg></span><span><b id="stF0"></b><small id="stS0"></small></span></li>
+                <li><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI1"></svg></span><span><b id="stF1"></b><small id="stS1"></small></span></li>
+                <li><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI2"></svg></span><span><b id="stF2"></b><small id="stS2"></small></span></li>
+              </ul>
+            </div>
+
+            <div class="st-ctas">
+              <button type="button" class="st-btn st-btn-main" id="stBook"><span data-i18n="st.reservar">Reservar este plan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+              <button type="button" class="st-btn st-btn-add" id="stB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="st.agregar">Agregar persona</span><span class="st-badge" id="stBadge">0</span></button>
+            </div>
+            <div class="st-links">
+              <button type="button" class="st-link" id="stX"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="st.detalles">Ver detalles</span></button>
+              <button type="button" class="st-link" id="stY"><svg aria-hidden="true" class="wa"><use href="#i-wa"/></svg><span data-i18n="st.waLargo">Preguntar por WhatsApp</span></button>
+            </div>
+            <p class="st-sum" id="stSum" hidden><span id="stSumTx"></span> <a href="#reservar" class="js-book" data-i18n="st.ir">Ir a reservar</a></p>
+          </div>
+
+          <div class="st-media">
+            <div class="st-card" id="stCard"></div>
+            <img class="st-glider" src="assets/img/parapente-3-640.webp" alt="" aria-hidden="true" width="380" height="640">
+            <div class="st-nav">
+              <button type="button" class="st-arrow" id="stPrev" aria-label="Plan anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="st-dots" id="stDots" aria-hidden="true"></div>
+              <button type="button" class="st-arrow" id="stNext" aria-label="Plan siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
           </div>
-          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI0"></svg></span><div><div class="st-ft" id="stF0"></div><div class="st-fs" id="stS0"></div></div></div>
-          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI1"></svg></span><div><div class="st-ft" id="stF1"></div><div class="st-fs" id="stS1"></div></div></div>
-          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI2"></svg></span><div><div class="st-ft" id="stF2"></div><div class="st-fs" id="stS2"></div></div></div>
         </div>
-      </div>
-
-      <div class="st-hero">
-        <div class="st-giant c px" data-d="14" style="--x:700;--y:505" id="stGiant" aria-hidden="true"></div>
-        <div class="st-shadow c" style="--x:700;--y:628" id="stShadow" aria-hidden="true"></div>
-        <div class="st-obj c" style="--x:700;--y:372" id="stObj" aria-hidden="true"><div class="st-float" id="stFloat"></div></div>
-      </div>
-
-      <div class="st-sel c px" data-d="5" style="--x:720;--y:700">
-        <button type="button" class="st-arrow" id="stPrev" aria-label="Plan anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="st-rail"><div class="st-track" id="stTrack" role="tablist" aria-label="Planes">
-          <div class="st-pill2" id="stPill" aria-hidden="true"><span class="gl"></span><span class="lb">Vuelo</span></div>
-        </div></div>
-        <button type="button" class="st-arrow" id="stNext" aria-label="Plan siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-
-      <p class="st-desc bl px" data-d="6" style="--x:56;--y:782"><span class="m"><span id="stDesc"></span></span></p>
-
-      <div class="st-ship bc px" data-d="6" style="--x:440;--y:858">
-        <span class="hexb st-cube"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg>
-          <svg class="ico" viewBox="0 0 24 24" style="width:52%;height:52%"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span>
-        <span class="st-bar"><span class="st-fill" id="stFill"></span><span class="tx"><span id="stCount">0</span>&nbsp;<span id="stCountLbl">personas</span><b id="stTotal">$0</b></span></span>
-        <a href="#reservar" class="st-go js-book" id="stGo"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span data-i18n="st.ir">Ir a reservar</span></a>
-      </div>
-
-      <div class="st-acts">
-        <button type="button" class="st-act bl px" data-d="6" style="--x:56;--y:858" id="stX"><span class="st-key"><svg viewBox="0 0 24 24" class="kico"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span data-i18n="st.detalles">Ver detalles</span></button>
-        <button type="button" class="st-act bc px" data-d="6" style="--x:950;--y:858" id="stY"><span class="st-key"><svg aria-hidden="true" class="kwa"><use href="#i-wa"/></svg></span><span data-i18n="st.wa">WhatsApp</span></button>
-        <button type="button" class="st-act st-act-b br px" data-d="6" style="--x:1388;--y:858" id="stB"><span class="st-key"><svg viewBox="0 0 24 24" class="kico"><path d="M12 5v14M5 12h14"/></svg><span class="st-badge" id="stBadge">0</span></span><span data-i18n="st.agregar">Agregar persona</span><span class="price" id="stBPrice">$265.000</span></button>
       </div>
       <p class="st-toast" id="stToast" role="status" aria-live="polite"></p>
     </div>

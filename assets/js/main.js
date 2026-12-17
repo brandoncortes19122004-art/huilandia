@@ -50,6 +50,7 @@
     renderOffers(); renderSpecials(); renderFaq(); fillSelects(); updateTotal(); updateSendLabel();
     if (currentPkg) fillModal(currentPkg, true);
     try { localStorage.setItem("hp_lang", lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("hui:lang", { detail: lang }));
   }
 
   /* ---------- vuelos y precios ---------- */
@@ -256,6 +257,17 @@
     });
     $("#total").textContent = money(totalOf(list)) + " COP";
     $("#totalNote").textContent = t("notaPersonas").replace("{n}", list.length);
+    var touched = list.length > 1 || list.some(function (x) { return x.nombre; }) || peopleTouched;
+    document.dispatchEvent(new CustomEvent("hui:people", { detail: { n: touched ? list.length : 0, total: touched ? totalOf(list) : 0 } }));
+  }
+  var peopleTouched = false;
+  /* Agrega una persona con el plan elegido (desde la portada), sin mover la página */
+  function addPlan(id) {
+    var rs = rows();
+    if (!peopleTouched && rs.length === 1 && !$(".p-name", rs[0]).value.trim()) { $(".p-pkg", rs[0]).value = id; }
+    else addPerson(id, "", true);
+    peopleTouched = true;
+    updateTotal();
   }
   function updateSendLabel() {
     var lbl = $("#sendLabel"); if (!lbl) return;
@@ -531,8 +543,6 @@
       $$(".reveal").forEach(function (n) {
         gsap.from(n, { y: 28, autoAlpha: 0, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: n, start: "top 90%", once: true } });
       });
-      /* Portada cinematográfica: acercamiento lento de la foto al bajar */
-      gsap.to(".hero-media img", { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true } });
     }
 
     /* Parapente: fotografía real que atraviesa la página con el scroll */
@@ -575,6 +585,13 @@
       }, { passive: true });
     }
   }
+
+  /* API para la portada (stage.js) */
+  window.HuiApp = {
+    t: function (k) { return t(k); }, lang: function () { return lang; }, money: function (n) { return money(n); },
+    pkg: function (id) { return pkg(id); }, openModal: function (id) { openModal(id); }, addPlan: addPlan,
+    waLink: function (txt) { return waLink(txt); }
+  };
 
   /* ---------- arranque ---------- */
   document.addEventListener("DOMContentLoaded", function () {

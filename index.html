@@ -27,10 +27,12 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/portada-1600.webp" imagesrcset="assets/img/portada-800.webp 800w, assets/img/portada-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/parapente-3-640.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sg-var.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/oswald-latin-600-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/stage.css">
 
 <script type="application/ld+json">
 {
@@ -92,31 +94,68 @@
 
 <main id="contenido">
 
-  <!-- ============ 1. PORTADA ============ -->
-  <section class="hero" id="inicio" aria-labelledby="hero-title">
-    <picture class="hero-media">
-      <img src="assets/img/portada-1600.webp" srcset="assets/img/portada-800.webp 800w, assets/img/portada-1600.webp 1600w" sizes="100vw" width="1600" height="1116" alt="Parapente biplaza volando sobre el valle de Gigante, junto a la bandera de Colombia y la Mano del Gigante" fetchpriority="high">
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <p class="kicker light" data-i18n="hero.kicker">Gigante · Huila · Colombia</p>
-      <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">Ya conoces la Mano del Gigante.<span>Ahora descúbrela desde el aire.</span></h1>
-      <p class="hero-sub" data-i18n="hero.sub">Vuelos en parapente biplaza sobre el valle del Huila, con piloto certificado, póliza de asistencia médica y tus fotos y video del vuelo.</p>
-      <div class="hero-cta">
-        <a href="#reservar" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#vuelos" class="btn btn-ghost"><span data-i18n="hero.cta2">Ver vuelos y precios</span></a>
+  <!-- ============ 1. PORTADA · SELECTOR DE PLANES ============ -->
+  <section class="stage-sec" id="inicio" aria-labelledby="hero-title">
+    <div class="stage pre" id="stage">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs><symbol id="hexS" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z"/></symbol></defs>
+      </svg>
+
+      <div class="st-intro tl px" data-d="8" style="--x:56;--y:118">
+        <p class="st-kick" data-i18n="hero.kicker">Gigante · Huila · Colombia</p>
+        <h1 id="hero-title" class="st-h1" data-i18n-html="hero.title">Ya conoces la Mano del Gigante.<span>Ahora descúbrela desde el aire.</span></h1>
+        <div class="st-price">
+          <span class="m"><strong id="stPrice">$265.000</strong></span>
+          <span class="st-per" id="stPer">COP por persona</span>
+          <em class="st-pill m"><span id="stTag">El más elegido</span></em>
+        </div>
       </div>
-      <p class="hero-assure" data-i18n="hero.assure">Solicitar no tiene costo · Te confirmamos por WhatsApp</p>
-    </div>
-    <div class="hero-foot">
-      <div class="wrap hero-foot-in">
-        <div><small data-i18n="hero.from">Desde</small><strong>$265.000</strong><small data-i18n="hero.pp">COP por persona</small></div>
-        <ul>
-          <li data-i18n="hero.f1">Pilotos certificados</li>
-          <li data-i18n="hero.f2">Póliza de asistencia médica</li>
-          <li data-i18n="hero.f3">Fotos y video incluidos</li>
-        </ul>
+
+      <div class="st-prod tr px" data-d="8" style="--x:1388;--y:118">
+        <div class="st-word" data-i18n="st.planes">Planes</div>
+        <div class="st-list">
+          <div class="st-head">
+            <span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><span class="m"><b id="stNum">01</b></span></span>
+            <div>
+              <div class="m"><span class="st-name" id="stName">Vuelo en parapente</span></div><br>
+              <div class="m"><span class="st-sub" id="stSub">Parapente · El más elegido</span></div>
+            </div>
+          </div>
+          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI0"></svg></span><div><div class="st-ft" id="stF0"></div><div class="st-fs" id="stS0"></div></div></div>
+          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI1"></svg></span><div><div class="st-ft" id="stF1"></div><div class="st-fs" id="stS1"></div></div></div>
+          <div class="st-row"><span class="hexb"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg><svg class="ico" viewBox="0 0 24 24" id="stI2"></svg></span><div><div class="st-ft" id="stF2"></div><div class="st-fs" id="stS2"></div></div></div>
+        </div>
       </div>
+
+      <div class="st-hero">
+        <div class="st-giant c px" data-d="14" style="--x:700;--y:505" id="stGiant" aria-hidden="true"></div>
+        <div class="st-shadow c" style="--x:700;--y:628" id="stShadow" aria-hidden="true"></div>
+        <div class="st-obj c" style="--x:700;--y:372" id="stObj" aria-hidden="true"><div class="st-float" id="stFloat"></div></div>
+      </div>
+
+      <div class="st-sel c px" data-d="5" style="--x:720;--y:700">
+        <button type="button" class="st-arrow" id="stPrev" aria-label="Plan anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="st-rail"><div class="st-track" id="stTrack" role="tablist" aria-label="Planes">
+          <div class="st-pill2" id="stPill" aria-hidden="true"><span class="gl"></span><span class="lb" data-i18n="st.elegido">Elegido</span></div>
+        </div></div>
+        <button type="button" class="st-arrow" id="stNext" aria-label="Plan siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <p class="st-desc bl px" data-d="6" style="--x:56;--y:782"><span class="m"><span id="stDesc"></span></span></p>
+
+      <div class="st-ship bc px" data-d="6" style="--x:440;--y:858">
+        <span class="hexb st-cube"><svg class="hx" viewBox="0 0 100 112" preserveAspectRatio="none"><use href="#hexS"/></svg>
+          <svg class="ico" viewBox="0 0 24 24" style="width:52%;height:52%"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span>
+        <span class="st-bar"><span class="st-fill" id="stFill"></span><span class="tx"><span id="stCount">0</span>&nbsp;<span id="stCountLbl">personas</span><b id="stTotal">$0</b></span></span>
+        <a href="#reservar" class="st-go" id="stGo"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span data-i18n="st.ir">Ir a reservar</span></a>
+      </div>
+
+      <div class="st-acts">
+        <button type="button" class="st-act bl px" data-d="6" style="--x:56;--y:858" id="stX"><span class="st-key">X</span><span data-i18n="st.detalles">Ver detalles</span></button>
+        <button type="button" class="st-act bc px" data-d="6" style="--x:950;--y:858" id="stY"><span class="st-key">Y</span><span data-i18n="st.wa">WhatsApp</span></button>
+        <button type="button" class="st-act st-act-b br px" data-d="6" style="--x:1388;--y:858" id="stB"><span class="st-key">B<span class="st-badge" id="stBadge">0</span></span><span data-i18n="st.agregar">Agregar persona</span><span class="price" id="stBPrice">$265.000</span></button>
+      </div>
+      <p class="st-toast" id="stToast" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -201,18 +240,6 @@
         <a href="#reservar" class="btn btn-primary"><span data-i18n="cta.reservarVuelo">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost js-wa" href="https://wa.me/573232254130" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="band.wa">Preguntar por WhatsApp</span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ PLANES ESPECIALES ============ -->
-  <section class="section specials" id="planes" aria-labelledby="planes-title">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker"><span>04</span><span data-i18n="planes.kicker">Planes especiales</span></p>
-        <h2 id="planes-title" class="display" data-i18n="planes.title">Más que un vuelo: un momento que no se olvida.</h2>
-        <p class="lead" data-i18n="planes.lead">Sorprende a tu pareja, celebra tu cumpleaños en el aire o vive el día completo de aventura en la Mano del Gigante.</p>
-      </div>
-      <div class="sp-grid" id="specials"></div>
     </div>
   </section>
 
@@ -443,5 +470,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/contenido.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/stage.js" defer></script>
 </body>
 </html>

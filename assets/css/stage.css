@@ -238,3 +238,14 @@
 /* el botón flotante de WhatsApp no tapa las acciones de la portada en escritorio */
 @media (min-width: 821px) and (min-aspect-ratio: 1/1) { body.stage-view .fab { opacity: 0; pointer-events: none; } }
 .fab { transition: opacity .3s; }
+
+/* Las letras del plan siempre se leen: el nombre va por encima del parapente */
+.st-giant { z-index: 3; text-shadow: 0 calc(4 * var(--u)) calc(24 * var(--u)) color-mix(in srgb, var(--t-sh) 22%, transparent); }
+.st-obj { z-index: 2; }
+.st-sel { z-index: 4; }
+/* El parapente animado del scroll no pasa por encima de la portada */
+body.stage-view #glider { opacity: 0 !important; visibility: hidden !important; }
+
+/* Todos los nombres de planes del selector con el mismo estilo (MAYÚSCULAS) */
+.st-pill2 .lb { font-size: calc(12 * var(--u)); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--t-ink); top: calc(100% + 8 * var(--u)); }
+@media (max-width: 820px), (max-aspect-ratio: 1/1) { .st-pill2 .lb { font-size: calc(9 * var(--u)); } }

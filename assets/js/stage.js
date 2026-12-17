@@ -109,6 +109,7 @@
       b.setAttribute("aria-label", ui("ver") + ": " + (p ? p[L()].nombre : short));
       b.setAttribute("aria-selected", String(i === idx));
     });
+    var lb = pill.querySelector(".lb"); if (lb) { lb.removeAttribute("data-i18n"); lb.textContent = thumbs[idx].querySelector(".nm").textContent; }
     $("#stPrev").setAttribute("aria-label", ui("prev")); $("#stNext").setAttribute("aria-label", ui("next"));
   }
 

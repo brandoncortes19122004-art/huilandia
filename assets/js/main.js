@@ -53,35 +53,54 @@
     document.dispatchEvent(new CustomEvent("hui:lang", { detail: lang }));
   }
 
-  /* ---------- vuelos y precios ---------- */
+  /* ---------- fotos: siempre la versión adecuada, nunca ampliada ---------- */
+  function photo(name) {
+    var max = (DATA.fotosHQ || {})[name];
+    if (!max) return { src: "assets/img/" + name + "-600.webp", srcset: "", small: true };
+    return { src: "assets/img/" + name + "-1000.webp", small: false,
+      srcset: "assets/img/" + name + "-640.webp 640w, assets/img/" + name + "-1000.webp 1000w, assets/img/" + name + "-" + max + ".webp " + max + "w" };
+  }
+  function setPhoto(img, name, sizes) {
+    var f = photo(name); img.src = f.src;
+    if (f.srcset) { img.srcset = f.srcset; img.sizes = sizes || "100vw"; } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    img.classList.toggle("is-small", f.small);
+    return f;
+  }
+  window.HuiPhoto = { photo: photo, set: setPhoto };
+
+  /* ---------- vuelos y precios: tarjetas comparables ---------- */
   function renderOffers() {
     var box = $("#offers"); if (!box) return;
     box.textContent = "";
     DATA.paquetes.forEach(function (p, i) {
       var L = p[lang];
-      var art = el("article", "offer" + (p.destacado ? " is-featured" : ""));
-      var media = el("button", "offer-media"); media.type = "button"; media.setAttribute("aria-label", t("verDetalles") + ": " + L.nombre);
-      var img = el("img"); img.src = p.fotos[0]; img.alt = L.nombre; img.loading = "lazy"; img.decoding = "async"; img.width = 600; img.height = 450;
-      media.appendChild(img); media.addEventListener("click", function () { openModal(p.id); });
-      var body = el("div", "offer-body");
-      body.appendChild(el("p", "offer-num", pad(i + 1) + " — " + L.tag));
-      body.appendChild(el("h3", "", L.nombre));
-      body.appendChild(el("p", "muted", L.corto));
-      var ul = el("ul", "offer-inc");
-      L.incluye.slice(0, 4).forEach(function (x) { ul.appendChild(el("li", "", x)); });
-      body.appendChild(ul);
-      var side = el("div", "offer-side");
-      var price = el("p", "offer-price");
+      var art = el("article", "pk pk-" + p.id + (p.destacado ? " is-featured" : ""));
+      var media = el("button", "pk-media"); media.type = "button"; media.setAttribute("aria-label", t("verDetalles") + ": " + L.nombre);
+      var img = el("img"); setPhoto(img, p.portada, "(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 300px");
+      img.alt = L.nombre; img.loading = "lazy"; img.decoding = "async"; img.width = 640; img.height = 480;
+      media.appendChild(img);
+      if (p.destacado) media.appendChild(el("span", "pk-flag", t("masElegido")));
+      media.addEventListener("click", function () { openModal(p.id); });
+      var body = el("div", "pk-body");
+      body.appendChild(el("p", "pk-tag", pad(i + 1) + " · " + L.tag));
+      body.appendChild(el("h3", "pk-name", L.nombre));
+      var price = el("p", "pk-price");
       price.appendChild(el("strong", "", money(p.precio)));
       price.appendChild(el("span", "", "COP · " + (p.porPersona ? t("porPersona") : t("valorPaquete"))));
-      side.appendChild(price);
-      if (p.porPersona) side.appendChild(el("p", "offer-pair", t("pareja2") + ": " + money(p.precio * 2)));
-      var b1 = el("button", "btn btn-line btn-sm"); b1.type = "button"; b1.textContent = t("verDetalles");
-      b1.addEventListener("click", function () { openModal(p.id); });
-      var b2 = el("button", "btn btn-primary btn-sm"); b2.type = "button"; b2.textContent = t("reservar");
+      body.appendChild(price);
+      if (p.porPersona) body.appendChild(el("p", "pk-pair", t("pareja2") + ": " + money(p.precio * 2)));
+      body.appendChild(el("p", "pk-short", L.corto));
+      var ul = el("ul", "pk-inc");
+      L.incluye.forEach(function (x) { ul.appendChild(el("li", "", x)); });
+      body.appendChild(ul);
+      var acts = el("div", "pk-acts");
+      var b2 = el("button", "btn btn-primary"); b2.type = "button"; b2.textContent = t("reservar");
       b2.addEventListener("click", function () { choosePackage(p.id); });
-      side.appendChild(b1); side.appendChild(b2);
-      art.appendChild(media); art.appendChild(body); art.appendChild(side);
+      var b1 = el("button", "btn btn-line"); b1.type = "button"; b1.textContent = t("verDetalles");
+      b1.addEventListener("click", function () { openModal(p.id); });
+      acts.appendChild(b2); acts.appendChild(b1);
+      body.appendChild(acts);
+      art.appendChild(media); art.appendChild(body);
       box.appendChild(art);
     });
   }
@@ -160,7 +179,7 @@
       p.fotos.forEach(function (src, i) {
         var b = el("button"); b.type = "button"; b.setAttribute("aria-label", t("foto") + " " + (i + 1));
         if (i === 0) b.className = "on";
-        var im = el("img"); im.src = src; im.alt = ""; b.appendChild(im);
+        var im = el("img"); im.src = photo(src).small ? photo(src).src : "assets/img/" + src + "-640.webp"; im.alt = ""; b.appendChild(im);
         b.addEventListener("click", function () {
           $$("#mThumbs button").forEach(function (x) { x.className = ""; }); b.className = "on"; setMain(src, L.nombre);
         });
@@ -168,7 +187,7 @@
       });
     }
   }
-  function setMain(src, alt) { var im = $("#mImg"); im.src = src; im.alt = alt; }
+  function setMain(name, alt) { var im = $("#mImg"); setPhoto(im, name, "(max-width: 760px) 100vw, 560px"); im.alt = alt; }
   function openModal(id) {
     var p = pkg(id); if (!p) return;
     lastFocus = document.activeElement; currentPkg = p;
@@ -309,16 +328,19 @@
     $$(".bk-head, .form > *", panel).slice(0, 8).forEach(function (el, k) {
       el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 640 + k * 55, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
     });
-    // el parapente cruza la pantalla y "entrega" el panel
-    var W = window.innerWidth, H = window.innerHeight, gw = Math.min(220, W * 0.38);
-    gl.style.display = "block"; gl.style.width = gw + "px";
-    var a = gl.animate([
-      { transform: "translate(" + (-gw) + "px," + (H * 0.55) + "px) rotate(-14deg) scale(.7)", opacity: 0 },
-      { transform: "translate(" + (W * 0.28) + "px," + (H * 0.22) + "px) rotate(-6deg) scale(.95)", opacity: 1, offset: .35 },
-      { transform: "translate(" + (W * 0.62) + "px," + (H * 0.06) + "px) rotate(4deg) scale(.9)", opacity: 1, offset: .7 },
-      { transform: "translate(" + (W + 40) + "px," + (-H * 0.1) + "px) rotate(10deg) scale(.6)", opacity: 0 }
-    ], { duration: 1500, easing: "cubic-bezier(.45,0,.35,1)" });
-    a.finished.then(function () { gl.style.display = "none"; }, function () { gl.style.display = "none"; });
+    // el parapente vuela sólo sobre la zona oscurecida (nunca sobre el panel ni sus textos)
+    var W = window.innerWidth, H = window.innerHeight, pw = panel.offsetWidth, free = W - pw;
+    var gw = Math.min(170, free * 0.3);
+    if (free >= 300 && gw >= 90) {
+      gl.style.display = "block"; gl.style.width = gw + "px";
+      var a = gl.animate([
+        { transform: "translate(" + (-gw) + "px," + (H * 0.62) + "px) rotate(-12deg) scale(.8)", opacity: 0 },
+        { transform: "translate(" + (free * 0.25) + "px," + (H * 0.34) + "px) rotate(-5deg) scale(1)", opacity: 1, offset: .4 },
+        { transform: "translate(" + (free - gw - 24) + "px," + (H * 0.16) + "px) rotate(4deg) scale(.92)", opacity: 1, offset: .82 },
+        { transform: "translate(" + (free - gw - 30) + "px," + (H * 0.12) + "px) rotate(6deg) scale(.85)", opacity: 0 }
+      ], { duration: 1500, easing: "cubic-bezier(.45,0,.35,1)" });
+      a.finished.then(function () { gl.style.display = "none"; }, function () { gl.style.display = "none"; });
+    } else { gl.style.display = "none"; }
     setTimeout(focusFirst, 800);
   }
   function closeBooking() {
@@ -515,7 +537,18 @@
       v.addEventListener("error", hide, true);
       box.textContent = ""; box.appendChild(v); box.classList.add("is-playing");
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      var clip = $("#clipMirador"); if (clip) clip.pause();
     });
+    /* clip corto del mirador: se reproduce en silencio sólo cuando se ve (y nunca con movimiento reducido) */
+    var clip = $("#clipMirador");
+    if (clip && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (e.isIntersecting && !$("#player").classList.contains("is-playing")) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); }
+          else clip.pause();
+        });
+      }, { threshold: 0.4 }).observe(clip);
+    }
   }
 
   function renumber() {
@@ -526,6 +559,7 @@
   function initGallery() {
     var lb = $("#lightbox"), img = $("#lbImg");
     $$("#gallery .g").forEach(function (b) {
+      var im0 = $("img", b); if (im0) b.setAttribute("aria-label", (lang === "en" ? "Enlarge photo: " : "Ampliar foto: ") + im0.alt);
       b.addEventListener("click", function () {
         var im = $("img", b); img.src = b.dataset.full; img.alt = im.alt;
         lb.hidden = false; document.body.classList.add("no-scroll"); $(".x", lb).focus();
@@ -606,45 +640,34 @@
       });
     }
 
-    /* Parapente: fotografía real que atraviesa la página con el scroll */
+    /* Parapente: vuela SOLO por el margen lateral libre de la página (zona segura),
+       nunca por encima de títulos, párrafos ni botones. Si la pantalla no deja un
+       margen suficiente (laptops pequeñas, tabletas, celulares) no se muestra. */
     if (!glider) return;
-    var mm = gsap.matchMedia();
-    mm.add({ mobile: "(max-width: 700px)", desktop: "(min-width: 701px)" }, function (ctx) {
-      var mobile = ctx.conditions.mobile;
-      var W = function () { return window.innerWidth; }, H = function () { return window.innerHeight; };
-      var gw = function () { return glider.offsetWidth || (mobile ? 120 : 200); };
-      var sway = reduce ? 0 : 1;
-
-      /* Vuelo 1: entra por arriba a la derecha y sale abajo a la izquierda (portada → experiencia) */
-      gsap.set(glider, { x: function () { return W() + 40; }, y: function () { return -H() * 0.35; }, rotation: -6 * sway, autoAlpha: 1 });
-      gsap.timeline({ scrollTrigger: { trigger: "#inicio", start: "top top", endTrigger: "#experiencia", end: "bottom top", scrub: 1.2, invalidateOnRefresh: true } })
-        .to(glider, { x: function () { return W() * (mobile ? 0.55 : 0.66); }, y: function () { return H() * 0.10; }, rotation: -3 * sway, ease: "none" })
-        .to(glider, { x: function () { return W() * (mobile ? 0.30 : 0.42); }, y: function () { return H() * 0.34; }, rotation: 4 * sway, ease: "none" })
-        .to(glider, { x: function () { return W() * (mobile ? 0.08 : 0.18); }, y: function () { return H() * 0.58; }, rotation: -2 * sway, ease: "none" })
-        .to(glider, { x: function () { return -gw() - 60; }, y: function () { return H() * 0.92; }, rotation: 5 * sway, ease: "none" });
-
-      /* Vuelo 2: cruza en diagonal de izquierda a derecha (galería → vuelos) */
-      gsap.timeline({ scrollTrigger: { trigger: "#galeria", start: "top 60%", endTrigger: "#vuelos", end: "center top", scrub: 1.2, invalidateOnRefresh: true } })
-        .fromTo(glider,
-          { x: function () { return -gw() - 60; }, y: function () { return -H() * 0.25; }, rotation: 6 * sway },
-          { x: function () { return W() * 0.25; }, y: function () { return H() * 0.12; }, rotation: 2 * sway, ease: "none", immediateRender: false })
-        .to(glider, { x: function () { return W() * 0.55; }, y: function () { return H() * 0.36; }, rotation: -4 * sway, ease: "none" })
-        .to(glider, { x: function () { return W() + 40; }, y: function () { return H() * 0.80; }, rotation: 3 * sway, ease: "none" });
-
-      return function () { gsap.set(glider, { clearProps: "all" }); };
-    });
-
-    /* Interactivo: el parapente se inclina y se desplaza suavemente con el cursor */
-    var gi = glider.querySelector(".glider-img");
-    if (gi && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      var qx = gsap.quickTo(gi, "x", { duration: 1.4, ease: "power3.out" });
-      var qy = gsap.quickTo(gi, "y", { duration: 1.4, ease: "power3.out" });
-      var qr = gsap.quickTo(gi, "rotation", { duration: 1.6, ease: "power3.out" });
-      window.addEventListener("pointermove", function (e) {
-        var nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
-        qx(nx * 70); qy(ny * 50); qr(nx * 10);
-      }, { passive: true });
+    var sample = $("main .wrap");
+    function gutter() { var r = sample ? sample.getBoundingClientRect() : { left: 0 }; return Math.floor(r.left); }
+    function layout() {
+      var g = gutter(), w = Math.min(120, g - 56);
+      var ok = w >= 64 && !reduce;
+      glider.classList.toggle("is-on", ok);
+      if (ok) glider.style.width = w + "px";
+      return ok;
     }
+    var on = layout();
+    window.addEventListener("resize", function () { on = layout(); ScrollTrigger.refresh(); });
+    var st = window.ScrollTrigger.create({
+      trigger: "#experiencia", start: "top 80%", endTrigger: "#contacto", end: "top 20%", scrub: 1.4,
+      onUpdate: function (self) {
+        if (!on) return;
+        var p = self.progress, H = window.innerHeight, W = window.innerWidth, g = gutter(), w = glider.offsetWidth;
+        var x = W - g + (g - w) / 2 + Math.sin(p * Math.PI * 6) * Math.max(0, (g - w) / 2 - 28);
+        var y = H * (0.16 + 0.5 * p) + Math.sin(p * Math.PI * 10) * 14;
+        gsap.set(glider, { x: x, y: y, rotation: Math.sin(p * Math.PI * 6) * 5, autoAlpha: p > 0.001 && p < 0.999 ? 1 : 0 });
+      },
+      onLeave: function () { gsap.set(glider, { autoAlpha: 0 }); },
+      onLeaveBack: function () { gsap.set(glider, { autoAlpha: 0 }); }
+    });
+    void st;
   }
 
   /* API para la portada (stage.js) */

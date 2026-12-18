@@ -33,22 +33,22 @@
   };
   /* fotos en buena calidad (tus fotos originales) */
   var PLANS = [
-    { id: "vuelo", photo: "assets/img/vuelo-valle-1000.webp", pos: "50% 40%", star: true,
+    { id: "vuelo", photo: "vuelo-represa", pos: "50% 45%", star: true,
       feat: [
         { i: "piloto", es: ["Piloto certificado", "Seguridad"], en: ["Certified pilot", "Safety"] },
         { i: "camara", es: ["Fotos y video GoPro", "Recuerdos"], en: ["GoPro photos & video", "Memories"] },
         { i: "poliza", es: ["Póliza de asistencia", "Médica"], en: ["Medical assistance", "Coverage"] } ] },
-    { id: "aventura", photo: "assets/img/mano-grupo-1400.webp", pos: "62% 50%",
+    { id: "aventura", photo: "mano-grupo", pos: "62% 50%",
       feat: [
         { i: "mirador", es: ["Mirador Mano del Gigante", "Ingreso"], en: ["Mano del Gigante viewpoint", "Entrance"] },
         { i: "arcoiris", es: ["Deslizador arcoíris", "Entrada"], en: ["Rainbow slide", "Ticket"] },
         { i: "cuerdas", es: ["Parque de cuerdas", "Entrada"], en: ["Ropes park", "Ticket"] } ] },
-    { id: "cumple", photo: "assets/img/antes-del-vuelo-1000.webp", pos: "50% 35%",
+    { id: "cumple", photo: "antes-del-vuelo", pos: "50% 35%",
       feat: [
         { i: "letrero", es: ["Letrero gigante", "Feliz cumpleaños"], en: ["Giant sign", "Happy birthday"] },
         { i: "pastel", es: ["Pastel de cumpleaños", "Para celebrar"], en: ["Birthday cake", "To celebrate"] },
         { i: "video", es: ["Video 360° del vuelo", "Recuerdos"], en: ["360° flight video", "Memories"] } ] },
-    { id: "pedida", photo: "assets/img/portada-1600.webp", pos: "38% 50%",
+    { id: "pedida", photo: "portada", pos: "38% 50%",
       feat: [
         { i: "letrero", es: ["Letrero gigante", "Tu pregunta"], en: ["Giant sign", "Your question"] },
         { i: "flores", es: ["Ramo de flores", "Sorpresa"], en: ["Bouquet of flowers", "Surprise"] },
@@ -73,7 +73,7 @@
   var tabs = PLANS.map(function (pl, i) {
     var b = document.createElement("button"); b.type = "button"; b.className = "st-tab"; b.setAttribute("role", "tab"); b.id = "stTab" + i;
     b.setAttribute("aria-controls", "stPlan");
-    var im = document.createElement("img"); im.src = pl.photo; im.alt = ""; im.width = 64; im.height = 64; im.decoding = "async";
+    var im = document.createElement("img"); im.src = "assets/img/" + pl.photo + "-640.webp"; im.alt = ""; im.width = 64; im.height = 64; im.decoding = "async"; im.loading = "lazy";
     im.style.objectPosition = pl.pos;
     var tx = document.createElement("span");
     tx.innerHTML = '<span class="tn"></span><span class="tp"><b></b> <span class="pp"></span></span>';
@@ -87,7 +87,7 @@
   });
   var photos = PLANS.map(function (pl, i) {
     var d = document.createElement("div"); d.className = "st-ph" + (i === idx ? " on" : "");
-    var im = document.createElement("img"); im.src = pl.photo; im.alt = ""; im.decoding = "async"; im.style.objectPosition = pl.pos;
+    var im = document.createElement("img"); window.HuiPhoto.set(im, pl.photo, "(max-width: 960px) 92vw, 760px"); im.alt = ""; im.decoding = "async"; im.style.objectPosition = pl.pos;
     if (i) im.loading = "lazy"; else im.fetchPriority = "high";
     d.appendChild(im); card.appendChild(d); return d;
   });
@@ -186,17 +186,7 @@
       if (!reduce) btn.animate([{ transform: "scale(1)" }, { transform: "scale(1.06,.94)" }, { transform: "scale(.98,1.03)" }, { transform: "scale(1)" }], { duration: 480, easing: "ease-out" });
       toast(ui("agregado").replace("{p}", p[L()].nombre).replace("{n}", count + " " + (count === 1 ? ui("persona") : ui("personas"))));
     };
-    if (reduce) { land(); return; }
-    var src = $(".st-glider"), r = src.getBoundingClientRect(), kr = btn.getBoundingClientRect();
-    var fl = document.createElement("div"); fl.className = "flyer"; fl.style.cssText = "left:0;top:0;width:" + r.width + "px;height:" + r.height + "px";
-    var im = src.cloneNode(); im.removeAttribute("class"); fl.appendChild(im); document.body.appendChild(fl);
-    var sx = r.left, sy = r.top, ex = kr.left + kr.width / 2 - r.width / 2, ey = kr.top + kr.height / 2 - r.height / 2;
-    var cx = (sx + ex) / 2, cy = Math.min(sy, ey) - 120, frames = [];
-    for (var n = 0; n <= 16; n++) {
-      var t = n / 16, x = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex, y = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
-      frames.push({ transform: "translate(" + x + "px," + y + "px) scale(" + (1 - 0.8 * t) + ") rotate(" + (-12 * t) + "deg)", opacity: t > 0.9 ? 0 : 1 });
-    }
-    fl.animate(frames, { duration: 900, easing: "cubic-bezier(.45,0,.35,1)", fill: "forwards" }).finished.then(function () { fl.remove(); land(); }, function () { fl.remove(); land(); });
+    land();
   }
 
   /* ---------- cabecera sobre la portada ---------- */

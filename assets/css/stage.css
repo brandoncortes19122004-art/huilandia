@@ -2,7 +2,6 @@
    PORTADA · Planes (pestañas grandes arriba + ficha del plan + foto)
    Cada plan cambia el color de toda la portada.
    ===================================================================== */
-@font-face { font-family: "SG"; src: url("../fonts/sg-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 
 @property --t-bgA    { syntax: "<color>"; inherits: true; initial-value: #86BFC9; }
 @property --t-bgB    { syntax: "<color>"; inherits: true; initial-value: #E6F3F4; }
@@ -198,4 +197,15 @@ body.stage-view #glider { opacity: 0 !important; visibility: hidden !important; 
   .st-tab .star { font-size: 0; width: 24px; height: 24px; padding: 0; display: grid; place-items: center; top: -8px; right: -6px; }
   .st-tab .star::before { content: "★"; font-size: 13px; }
   .st-name { font-size: 1.75rem; }
+}
+
+/* Parapente de la portada: siempre sobre la foto o el margen derecho, nunca sobre textos ni botones */
+.st-glider { left: auto; right: -4%; top: 7%; }
+@media (max-width: 1100px) { .st-glider { right: 10px; top: 14px; width: clamp(80px, 16vw, 120px); } }
+@media (max-width: 370px) {
+  .stage .st-tab { gap: 8px; padding: 8px; min-height: 60px; }
+  .st-tab img { width: 36px; height: 36px; border-radius: 8px; }
+  .st-tab .tn { font-size: .9rem; }
+  .st-tab .tp { font-size: .84rem; }
+  .st-tab > span { min-width: 0; }
 }

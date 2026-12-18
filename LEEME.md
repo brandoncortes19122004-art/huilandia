@@ -120,3 +120,10 @@ Reemplaza `https://TU-DOMINIO.com` por tu dirección real en: `index.html` (cano
 ## 8. Límites del plan gratuito de Supabase
 - 500 MB de base de datos por proyecto: alcanza para cientos de miles de solicitudes.
 - Si un proyecto gratuito tiene muy poca actividad durante una semana, se pausa. La tarea diaria del paso 3.7 lo evita. Si aun así se pausa, reactívalo desde el panel de Supabase; mientras tanto, el formulario ofrece WhatsApp como respaldo.
+
+## Fotos (cómo mantenerlas nítidas)
+
+- Cada foto real existe en 3 tamaños: `nombre-640.webp`, `nombre-1000.webp` y `nombre-<máximo>.webp` (máximo = ancho del original: 1066, 1044 o 1600 px). El navegador elige sola la adecuada según la pantalla.
+- La lista de fotos disponibles está en `assets/js/contenido.js` → `HUILANDIA.fotosHQ`. En cada paquete, `portada` es la foto de su tarjeta y `fotos` las de su ficha.
+- Los recortes de los volantes (`p1`, `p2`, `cu-*`, `av-*`) vienen de una imagen de 720 px: se muestran a su tamaño real y nunca se amplían. Para que esos planes tengan fotos grandes y nítidas, hay que enviar fotos originales (de 1600 px o más) de un cumpleaños, una pedida y el plan aventura.
+- Para agregar una foto nueva: genera las 3 versiones WebP con calidad ~84, súbelas a `assets/img/` y añade su nombre y ancho máximo a `HUILANDIA.fotosHQ`.

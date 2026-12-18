@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vuelo en parapente en la Mano del Gigante, Huila | Huilandia Parapente</title>
-<meta name="description" content="Vuela en parapente biplaza sobre la Mano del Gigante en Gigante, Huila. Pilotos certificados, póliza de asistencia médica y fotos y video incluidos. Solicita tu reserva en línea.">
+<meta name="description" content="Parapente biplaza en la Mano del Gigante, Gigante (Huila): piloto certificado, póliza de asistencia médica, fotos y video. Planes desde $265.000. Reserva en línea.">
 <link rel="canonical" href="https://brandoncortes19122004-art.github.io/huilandia/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1B7B7B">
@@ -27,9 +27,8 @@
 
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/vuelo-valle-1000.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/vuelo-represa-1000.webp" imagesrcset="assets/img/vuelo-represa-640.webp 640w, assets/img/vuelo-represa-1000.webp 1000w, assets/img/vuelo-represa-1932.webp 1932w" imagesizes="(max-width: 960px) 92vw, 760px" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sg-var.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/oswald-latin-600-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/stage.css">
@@ -71,7 +70,7 @@
 <header class="top" id="top">
   <div class="wrap top-in">
     <a href="#inicio" class="brand" aria-label="Huilandia Parapente, inicio">
-      <img src="assets/img/logo-huilandia-240.webp" srcset="assets/img/logo-huilandia-240.webp 1x, assets/img/logo-huilandia-480.webp 2x" width="240" height="158" alt="Huilandia Parapente · Gigante, Huila">
+      <img src="assets/img/logo-huilandia-480.webp" width="240" height="158" alt="Huilandia Parapente · Gigante, Huila">
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#experiencia" data-i18n="nav.exp">La experiencia</a>
@@ -166,7 +165,7 @@
         </dl>
       </div>
       <figure class="exp-media reveal">
-        <img src="assets/img/vuelo-quimbo-1000.webp" srcset="assets/img/vuelo-quimbo-600.webp 600w, assets/img/vuelo-quimbo-1000.webp 1000w" sizes="(max-width: 860px) 100vw, 45vw" width="1000" height="1501" loading="lazy" decoding="async" alt="Parapente rosado volando sobre el valle con el embalse al fondo">
+        <img src="assets/img/vuelo-quimbo-1000.webp" srcset="assets/img/vuelo-quimbo-640.webp 640w, assets/img/vuelo-quimbo-1000.webp 1000w, assets/img/vuelo-quimbo-1066.webp 1066w" sizes="(max-width: 860px) 100vw, 45vw" width="1066" height="1600" loading="lazy" decoding="async" alt="Parapente rosado volando sobre el valle con el embalse al fondo">
         <figcaption data-i18n="exp.cap">Vuelo sobre el valle del Huila.</figcaption>
       </figure>
     </div>
@@ -186,14 +185,26 @@
   </section>
 
   <!-- ============ 3. VIDEO ============ -->
-  <section class="section section-dark" id="video" aria-labelledby="video-title" data-video-src="videos/vuelo-huilandia.mp4">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker light"><span>02</span><span data-i18n="video.kicker">El vuelo en video</span></p>
-        <h2 id="video-title" class="display light" data-i18n="video.title">Así se siente volar sobre la Mano del Gigante.</h2>
+  <section class="section section-dark vid-sec" id="video" aria-labelledby="video-title" data-video-src="videos/vuelo-huilandia.mp4">
+    <picture class="vid-bg" aria-hidden="true">
+      <img src="assets/img/flor-morada-1000.webp" srcset="assets/img/flor-morada-640.webp 640w, assets/img/flor-morada-1000.webp 1000w, assets/img/flor-morada-1616.webp 1616w" sizes="100vw" width="1616" height="1080" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="wrap vid-grid">
+      <div class="vid-copy">
+        <div class="head reveal">
+          <p class="kicker light"><span>02</span><span data-i18n="video.kicker">El vuelo en video</span></p>
+          <h2 id="video-title" class="display light" data-i18n="video.title">Así se siente volar sobre la Mano del Gigante.</h2>
+        </div>
+        <p class="vid-lead reveal" data-i18n="video.lead">Preparación en la montaña, despegue y vuelo sobre el valle del Huila: así es la experiencia de principio a fin.</p>
+        <figure class="vid-clip reveal">
+          <video id="clipMirador" muted loop playsinline preload="none" poster="assets/img/mirador-poster.webp" width="720" height="960" aria-label="Parapente pasando sobre el mirador de la Mano del Gigante">
+            <source src="videos/mirador-loop.mp4" type="video/mp4">
+          </video>
+          <figcaption data-i18n="video.clip">Desde el mirador de la Mano del Gigante.</figcaption>
+        </figure>
       </div>
       <div class="player reveal" id="player">
-        <img class="player-poster" src="assets/img/video-portada-1600.webp" srcset="assets/img/video-portada-900.webp 900w, assets/img/video-portada-1600.webp 1600w" sizes="(max-width: 1200px) 100vw, 1160px" width="1600" height="900" loading="lazy" decoding="async" alt="Portada del video: parapente volando sobre el valle verde">
+        <img class="player-poster" src="assets/img/video-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Portada del video: parapente rosado volando sobre la montaña">
         <button type="button" class="play" id="playBtn" aria-label="Reproducir video del vuelo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
           <span data-i18n="video.play">Ver el vuelo</span>
@@ -210,19 +221,24 @@
         <h2 id="gal-title" class="display" data-i18n="gal.title">Momentos reales en Gigante, Huila.</h2>
       </div>
       <div class="gallery" id="gallery">
-        <button type="button" class="g g-tall reveal" data-full="assets/img/vuelo-nubes-1000.webp"><img src="assets/img/vuelo-nubes-600.webp" width="600" height="901" loading="lazy" decoding="async" alt="Parapente biplaza entre las nubes sobre las montañas"></button>
-        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-grupo-1400.webp"><img src="assets/img/mano-grupo-800.webp" width="800" height="563" loading="lazy" decoding="async" alt="Grupo de amigos en el mirador Mano del Gigante"></button>
-        <button type="button" class="g reveal" data-full="assets/img/vuelo-valle-1000.webp"><img src="assets/img/vuelo-valle-600.webp" width="600" height="901" loading="lazy" decoding="async" alt="Vuelo sobre los valles verdes de Gigante"></button>
-        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-familia-1400.webp"><img src="assets/img/mano-familia-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Familia en el mirador Mano del Gigante"></button>
-        <button type="button" class="g g-tall reveal" data-full="assets/img/antes-del-vuelo-1000.webp"><img src="assets/img/antes-del-vuelo-600.webp" width="600" height="736" loading="lazy" decoding="async" alt="Pasajera lista para volar frente a la vela del parapente"></button>
-        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-amigas-1400.webp"><img src="assets/img/mano-amigas-800.webp" width="800" height="584" loading="lazy" decoding="async" alt="Dos amigas en la Mano del Gigante con la bandera de Colombia"></button>
-        <button type="button" class="g reveal" data-full="assets/img/vuelo-ozone-600.webp"><img src="assets/img/vuelo-ozone-600.webp" width="600" height="901" loading="lazy" decoding="async" alt="Parapente biplaza morado y azul en vuelo"></button>
+        <button type="button" class="g g-tall reveal" data-full="assets/img/vuelo-represa-1932.webp"><img src="assets/img/vuelo-represa-640.webp" srcset="assets/img/vuelo-represa-640.webp 640w, assets/img/vuelo-represa-1000.webp 1000w, assets/img/vuelo-represa-1932.webp 1932w" sizes="(max-width: 640px) 50vw, 300px" width="1932" height="2576" loading="lazy" decoding="async" alt="Parapente biplaza rojo y amarillo sobre el valle y la represa"></button>
+        <button type="button" class="g g-tall reveal" data-full="assets/img/vuelo-bandera-1932.webp"><img src="assets/img/vuelo-bandera-640.webp" srcset="assets/img/vuelo-bandera-640.webp 640w, assets/img/vuelo-bandera-1000.webp 1000w, assets/img/vuelo-bandera-1932.webp 1932w" sizes="(max-width: 640px) 50vw, 300px" width="1932" height="2576" loading="lazy" decoding="async" alt="Parapente biplaza despegando junto a la bandera de Colombia"></button>
+        <button type="button" class="g g-tall reveal" data-full="assets/img/vuelo-nubes-1066.webp"><img src="assets/img/vuelo-nubes-640.webp" srcset="assets/img/vuelo-nubes-640.webp 640w, assets/img/vuelo-nubes-1000.webp 1000w, assets/img/vuelo-nubes-1066.webp 1066w" sizes="(max-width: 640px) 50vw, 300px" width="1066" height="1600" loading="lazy" decoding="async" alt="Parapente biplaza entre las nubes sobre las montañas"></button>
+        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-grupo-1600.webp"><img src="assets/img/mano-grupo-640.webp" srcset="assets/img/mano-grupo-640.webp 640w, assets/img/mano-grupo-1000.webp 1000w, assets/img/mano-grupo-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 600px" width="1600" height="1125" loading="lazy" decoding="async" alt="Grupo de amigos en el mirador Mano del Gigante"></button>
+        <button type="button" class="g reveal" data-full="assets/img/vuelo-valle-1066.webp"><img src="assets/img/vuelo-valle-640.webp" srcset="assets/img/vuelo-valle-640.webp 640w, assets/img/vuelo-valle-1000.webp 1000w, assets/img/vuelo-valle-1066.webp 1066w" sizes="(max-width: 640px) 50vw, 300px" width="1066" height="1600" loading="lazy" decoding="async" alt="Vuelo sobre los valles verdes de Gigante"></button>
+        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-familia-1600.webp"><img src="assets/img/mano-familia-640.webp" srcset="assets/img/mano-familia-640.webp 640w, assets/img/mano-familia-1000.webp 1000w, assets/img/mano-familia-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 600px" width="1600" height="1066" loading="lazy" decoding="async" alt="Familia en el mirador Mano del Gigante"></button>
+        <button type="button" class="g g-tall reveal" data-full="assets/img/antes-del-vuelo-1044.webp"><img src="assets/img/antes-del-vuelo-640.webp" srcset="assets/img/antes-del-vuelo-640.webp 640w, assets/img/antes-del-vuelo-1000.webp 1000w, assets/img/antes-del-vuelo-1044.webp 1044w" sizes="(max-width: 640px) 50vw, 300px" width="1044" height="1280" loading="lazy" decoding="async" alt="Pasajera lista para volar frente a la vela del parapente"></button>
+        <button type="button" class="g g-wide reveal" data-full="assets/img/mano-amigas-1600.webp"><img src="assets/img/mano-amigas-640.webp" srcset="assets/img/mano-amigas-640.webp 640w, assets/img/mano-amigas-1000.webp 1000w, assets/img/mano-amigas-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 600px" width="1600" height="1169" loading="lazy" decoding="async" alt="Dos amigas en la Mano del Gigante con la bandera de Colombia"></button>
+        <button type="button" class="g reveal" data-full="assets/img/vuelo-ozone-1066.webp"><img src="assets/img/vuelo-ozone-640.webp" srcset="assets/img/vuelo-ozone-640.webp 640w, assets/img/vuelo-ozone-1000.webp 1000w, assets/img/vuelo-ozone-1066.webp 1066w" sizes="(max-width: 640px) 50vw, 300px" width="1066" height="1600" loading="lazy" decoding="async" alt="Parapente biplaza morado y azul en vuelo"></button>
       </div>
     </div>
   </section>
 
   <!-- ============ LLAMADO A LA ACCIÓN ============ -->
   <section class="band" aria-labelledby="band-title">
+    <picture class="band-bg" aria-hidden="true">
+      <img src="assets/img/flor-blanca-1000.webp" srcset="assets/img/flor-blanca-640.webp 640w, assets/img/flor-blanca-1000.webp 1000w, assets/img/flor-blanca-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 50vw" width="1080" height="1616" loading="lazy" decoding="async" alt="">
+    </picture>
     <div class="wrap band-in reveal">
       <div>
         <h2 id="band-title" class="band-title" data-i18n="band.title">Tu vuelo sobre el Huila empieza con un mensaje.</h2>
@@ -265,6 +281,7 @@
       </div>
 
       <div class="res-open reveal">
+        <img class="res-flor" src="assets/img/flor-blanca-640.webp" width="640" height="958" loading="lazy" decoding="async" alt="" aria-hidden="true">
         <p class="res-open-t" data-i18n="res.abrirT">¿Listo para volar?</p>
         <p class="res-open-d" data-i18n="res.abrirD">Abre el formulario, registra a cada persona con su plan y terminamos por WhatsApp.</p>
         <button type="button" class="btn btn-primary btn-lg js-book"><span data-i18n="cta.reservarVuelo">Reservar mi vuelo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -310,7 +327,7 @@
   <!-- ============ 9. CONTACTO ============ -->
   <section class="contact" id="contacto" aria-labelledby="contact-title">
     <picture class="contact-media">
-      <img src="assets/img/mano-familia-1400.webp" srcset="assets/img/mano-familia-800.webp 800w, assets/img/mano-familia-1400.webp 1400w" sizes="100vw" width="1400" height="933" loading="lazy" decoding="async" alt="">
+      <img src="assets/img/mano-familia-1600.webp" srcset="assets/img/mano-familia-640.webp 640w, assets/img/mano-familia-1000.webp 1000w, assets/img/mano-familia-1600.webp 1600w" sizes="(max-width: 900px) 260vw, 100vw" width="1600" height="1066" loading="lazy" decoding="async" alt="">
     </picture>
     <div class="contact-shade" aria-hidden="true"></div>
     <div class="wrap contact-in reveal">
@@ -329,7 +346,7 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <img src="assets/img/logo-huilandia-240.webp" width="240" height="157" loading="lazy" alt="Huilandia Parapente">
+      <img src="assets/img/logo-huilandia-480.webp" width="240" height="157" loading="lazy" alt="Huilandia Parapente">
       <p data-i18n="foot.about">Vuelos en parapente biplaza en la montaña de la Mano del Gigante, Gigante, Huila, Colombia.</p>
     </div>
     <div>
@@ -450,7 +467,7 @@
 
 <!-- Parapente animado (fotografía real, fondo transparente) -->
 <div class="glider" id="glider" aria-hidden="true">
-  <img class="glider-img" src="assets/img/parapente-640.webp" srcset="assets/img/parapente-320.webp 320w, assets/img/parapente-640.webp 640w" sizes="(max-width: 700px) 120px, 200px" width="640" height="1078" alt="" decoding="async">
+  <img class="glider-img" src="assets/img/parapente-640.webp" width="640" height="1078" alt="" decoding="async">
 </div>
 
 <!-- Detalle de paquete -->

@@ -4,11 +4,21 @@
    ===================================================================== */
 window.HUILANDIA = {};
 
+/* ---------- Fotos ----------
+   Fotos originales disponibles en buena calidad (ancho máximo real en píxeles).
+   Cada una existe en assets/img como <nombre>-640.webp, <nombre>-1000.webp y <nombre>-<máx>.webp.
+   Los recortes de los volantes (p1, p2, cu-*, av-*) solo existen pequeños (≈600 px de una imagen de 720 px):
+   se muestran a su tamaño real, nunca ampliados. */
+HUILANDIA.fotosHQ = {
+  "vuelo-valle": 1066, "vuelo-quimbo": 1066, "vuelo-nubes": 1066, "vuelo-ozone": 1066,
+  "antes-del-vuelo": 1044, "vuelo-represa": 1932, "vuelo-bandera": 1932, "flor-blanca": 1080, "flor-morada": 1616, "mano-amigas": 1600, "mano-familia": 1600, "mano-grupo": 1600, "portada": 1600
+};
+
 /* ---------- Paquetes ---------- */
 HUILANDIA.paquetes = [
   {
     id: "vuelo", precio: 265000, porPersona: true, max: 10, destacado: true,
-    fotos: ["assets/img/vuelo-valle-600.webp", "assets/img/vuelo-nubes-600.webp", "assets/img/vuelo-quimbo-600.webp"],
+    portada: "vuelo-represa", fotos: ["vuelo-represa", "vuelo-bandera", "vuelo-valle", "vuelo-nubes", "vuelo-quimbo"],
     es: {
       nombre: "Vuelo en parapente", tag: "El más elegido",
       corto: "La experiencia clásica: despega desde la montaña y vuela sobre el valle del Huila.",
@@ -25,13 +35,12 @@ HUILANDIA.paquetes = [
   {
     id: "aventura", precio: 340000, porPersona: true, max: 10,
     especial: {
-      fotos: ["assets/img/av-deslizador-600.webp", "assets/img/mano-familia-800.webp"],
       es: { badge: "Día completo", cta: "Quiero la aventura", hook: "Mirador, deslizador arcoíris, parque de cuerdas y vuelo en parapente: todo el día en la Mano del Gigante.",
             destacados: ["Mirador Mano del Gigante", "Deslizador arcoíris", "Parque de cuerdas", "Vuelo en parapente"] },
       en: { badge: "Full day", cta: "I want the adventure", hook: "Viewpoint, rainbow slide, ropes park and a paragliding flight: a full day at the Mano del Gigante.",
             destacados: ["Mano del Gigante viewpoint", "Rainbow slide", "Ropes park", "Paragliding flight"] }
     },
-    fotos: ["assets/img/av-deslizador-600.webp", "assets/img/mano-amigas-800.webp", "assets/img/av-cuerdas-600.webp"],
+    portada: "mano-grupo", fotos: ["mano-grupo", "mano-amigas", "av-deslizador", "av-cuerdas"],
     es: {
       nombre: "Paquete Aventura", tag: "Día completo",
       corto: "Mirador, deslizador arcoíris, parque de cuerdas y vuelo en un solo plan.",
@@ -48,13 +57,12 @@ HUILANDIA.paquetes = [
   {
     id: "cumple", precio: 340000, porPersona: true, max: 10,
     especial: {
-      fotos: ["assets/img/cu-letrero-600.webp", "assets/img/cu-vuelo-600.webp"],
       es: { badge: "Celebra volando", cta: "Celebrar mi cumpleaños", hook: "Un cumpleaños que nadie va a olvidar: vuelo, pastel y letrero gigante de feliz cumpleaños en la montaña.",
             destacados: ["Letrero gigante de \"Feliz cumpleaños\"", "Pastel de cumpleaños", "Invitación virtual", "Vuelo con video 360°"] },
       en: { badge: "Celebrate flying", cta: "Celebrate my birthday", hook: "A birthday no one will forget: a flight, a cake and a giant sign on the mountain.",
             destacados: ["Giant \"Happy birthday\" sign", "Birthday cake", "Virtual invitation", "Flight with 360° video"] }
     },
-    fotos: ["assets/img/cu-letrero-600.webp", "assets/img/cu-vuelo-600.webp", "assets/img/cu-pastel-600.webp"],
+    portada: "antes-del-vuelo", fotos: ["antes-del-vuelo", "cu-letrero", "cu-vuelo", "cu-pastel"],
     es: {
       nombre: "Paquete Cumpleaños", tag: "Celebración",
       corto: "Vuelo, pastel y letrero gigante de feliz cumpleaños en la montaña.",
@@ -71,13 +79,13 @@ HUILANDIA.paquetes = [
   {
     id: "pedida", precio: 380000, porPersona: true, max: 10,
     especial: {
-      fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
+      portada: "portada", fotos: ["portada", "p1", "p2"],
       es: { badge: "Di que sí", cta: "Preparar la sorpresa", hook: "Hazle la pregunta frente a todo el valle del Huila: matrimonio o noviazgo, con letrero gigante, flores y todo grabado en 360°.",
             destacados: ["Letrero gigante con tu pregunta", "Ramo de flores", "Fotos y video 360°", "Ingreso al mirador"] },
       en: { badge: "Say yes", cta: "Plan the surprise", hook: "Pop the question in front of the whole Huila valley: marriage or dating, with a giant sign, flowers and everything filmed in 360°.",
             destacados: ["Giant sign with your question", "Bouquet of flowers", "360° photos and video", "Viewpoint entrance"] }
     },
-    fotos: ["assets/img/p1-600.webp", "assets/img/p2-600.webp"],
+    portada: "portada", fotos: ["portada", "p1", "p2"],
     es: {
       nombre: "Pedida de mano o de novia", tag: "Momento especial",
       corto: "Letrero gigante, ramo de flores y todo grabado en 360°.",
@@ -164,6 +172,8 @@ HUILANDIA.en = {
   "band.title": "Your flight over Huila starts with a message.",
   "band.sub": "From COP 265,000 per person. Flights depend on the wind: book ahead to secure your date.",
   "st.planes": "Plans",
+  "video.lead": "Mountain prep, take-off and flight over the Huila valley: the whole experience from start to finish.",
+  "video.clip": "From the Mano del Gigante viewpoint.",
   "st.reservar": "Book this plan",
   "st.waLargo": "Ask on WhatsApp",
   "res.abrirT": "Ready to fly?",
@@ -225,7 +235,7 @@ HUILANDIA.en = {
 /* ---------- Mensajes generados por el código ---------- */
 HUILANDIA.ui = {
   es: {
-    porPersona: "por persona", valorPaquete: "valor del paquete", verDetalles: "Ver detalles", reservar: "Reservar", pareja2: "En pareja (2 personas)",
+    porPersona: "por persona", valorPaquete: "valor del paquete", verDetalles: "Ver detalles", reservar: "Reservar", pareja2: "En pareja (2 personas)", masElegido: "Más elegido",
     jornadas: { sin_preferencia: "Sin preferencia", manana: "Mañana", mediodia: "Mediodía", tarde: "Tarde" },
     pareja: "2 (pareja)", nombrePersona: "Nombre de la persona {n}", planPersona: "Plan de la persona {n}", quitar: "Quitar persona", notaPersonas: "{n} persona(s) · cada una paga el precio de su plan", waPersonas: "Personas", notaPP: "{n} × {p}", notaFijo: "Precio del paquete",
     enviarWa: "Enviar por WhatsApp", enviando: "Enviando…",
@@ -246,7 +256,7 @@ HUILANDIA.ui = {
     abrirMenu: "Abrir menú", cerrarMenu: "Cerrar menú", cerrar: "Cerrar", foto: "Foto"
   },
   en: {
-    porPersona: "per person", valorPaquete: "package price", verDetalles: "See details", reservar: "Book", pareja2: "For two",
+    porPersona: "per person", valorPaquete: "package price", verDetalles: "See details", reservar: "Book", pareja2: "For two", masElegido: "Most popular",
     jornadas: { sin_preferencia: "No preference", manana: "Morning", mediodia: "Midday", tarde: "Afternoon" },
     pareja: "2 (couple)", nombrePersona: "Name of person {n}", planPersona: "Plan for person {n}", quitar: "Remove person", notaPersonas: "{n} person(s) · each pays the price of their plan", waPersonas: "People", notaPP: "{n} × {p}", notaFijo: "Package price",
     enviarWa: "Send via WhatsApp", enviando: "Sending…",
